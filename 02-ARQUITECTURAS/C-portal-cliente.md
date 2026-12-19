@@ -18,7 +18,7 @@ necesita, en vez de que el navegador haga seis llamadas.
 
 | | |
 |---|---|
-| Backend | FastAPI o NestJS, modular |
+| Backend | FastAPI (núcleo de Ninja Tech, T-11), modular |
 | Frontend | Next.js |
 | Base de datos | PostgreSQL |
 | Sesión | JWT de vida corta con refresco |

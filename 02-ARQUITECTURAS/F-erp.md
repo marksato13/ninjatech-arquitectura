@@ -17,7 +17,7 @@ aislado que se comunica con los demás por contratos estrictos.
 
 | | |
 |---|---|
-| Backend | NestJS o FastAPI, por dominios |
+| Backend | FastAPI (núcleo de Ninja Tech, T-11), por dominios |
 | Base de datos | PostgreSQL, relacional estricta, transacciones ACID |
 | Colas | Para reportes pesados y emisión de documentos |
 | Multi-empresa | Desde el día uno, no añadido después |
