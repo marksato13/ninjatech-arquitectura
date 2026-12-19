@@ -83,6 +83,71 @@ Lo que Duet puede hacer solo, sin esperar a nadie. **Es donde más rinde.**
 
 ---
 
+## Bloque 6 · Convertir laboratorios en servicios
+
+Once laboratorios técnicos documentados y ninguno convertido en servicio
+vendible. Este bloque cierra esa distancia. Ver [`../07-SERVICIOS/`](../07-SERVICIOS/).
+
+### Primero: verificar que el espinazo se sostiene
+
+Todo el catálogo descansa en que NetBox pueda alimentar a los demás. **Eso hay
+que comprobarlo antes de escribir una sola ficha**, no después.
+
+| ID | Tarea | Resp. | Estado |
+|---|---|---|---|
+| T-50 | Verificar la integración NetBox → Ansible: inventario dinámico. Qué se instala, qué versión, qué limitaciones | DUET | PENDIENTE |
+| T-51 | Verificar la integración NetBox → Zabbix: alta y baja automática de hosts y plantillas | DUET | PENDIENTE |
+| T-52 | Verificar la integración NetBox → GLPI: qué sincroniza, en qué sentido, y si está mantenida | DUET | PENDIENTE |
+| T-53 | Verificar el despliegue de agentes Wazuh por Ansible sobre inventario de NetBox | DUET | PENDIENTE |
+| T-54 | Decidir el espinazo definitivo con lo verificado. Si una integración no se sostiene, decidir el reemplazo | MARK | BLOQUEADA (T-50 a T-53) |
+
+**Regla para T-50 a T-53:** se reporta qué está **documentado oficialmente**,
+qué es de la comunidad y qué no existe. Una integración que solo aparece en un
+blog de 2021 no es una integración: es un riesgo.
+
+### Después: las fichas
+
+| ID | Tarea | Resp. | Estado | Depende de |
+|---|---|---|---|---|
+| T-55 | Ficha de **S-01 · Fuente de verdad** (NetBox) | DUET | BLOQUEADA | T-54 |
+| T-56 | Ficha de **S-02 · Mesa de ayuda e inventario** (GLPI) | DUET | BLOQUEADA | T-54 |
+| T-57 | Ficha de **S-05 · Automatización** (Ansible) | DUET | BLOQUEADA | T-54 |
+| T-58 | Ficha de **S-03 · Monitoreo** (Zabbix) | DUET | BLOQUEADA | T-55 |
+| T-59 | Ficha de **S-04 · Detección y respuesta** (Wazuh) | DUET | BLOQUEADA | T-55, T-57 |
+| T-60 | Implementar el espinazo en el laboratorio propio, de punta a punta | CODE | BLOQUEADA | T-54 |
+| T-61 | Escribir las secciones de riesgos de las fichas, con lo aprendido en T-60 | DUET | BLOQUEADA | T-60 |
+
+**Las fichas 55 a 57 se escriben con el material que ya existe en los
+repositorios de laboratorio.** No se investiga desde cero: se convierte lo que
+hay al formato de [`../07-SERVICIOS/PLANTILLA-FICHA.md`](../07-SERVICIOS/PLANTILLA-FICHA.md).
+
+La sección 11 (riesgos) se deja vacía hasta T-61. Rellenarla antes de la primera
+implementación real sería especular.
+
+### Lo que conecta esto con el producto
+
+| ID | Tarea | Resp. | Estado | Depende de |
+|---|---|---|---|---|
+| T-62 | Especificar qué ve el cliente en su portal por cada servicio activo | DUET | BLOQUEADA | T-55 a T-59 |
+| T-63 | Especificar cómo la plataforma NinjaSec lee de NetBox, GLPI, Zabbix y Wazuh | DUET | BLOQUEADA | T-54 |
+
+**T-62 y T-63 son las que convierten instalaciones en suscripción.** Sin portal,
+el cliente paga una vez. Con portal, paga todos los meses porque todos los meses
+ve algo.
+
+### Gobierno, donde está el margen
+
+| ID | Tarea | Resp. | Estado | Depende de |
+|---|---|---|---|---|
+| T-64 | Ficha de **S-12 · Acompañamiento SGSI** ISO 27001 | DUET | BLOQUEADA | T-55 a T-59 |
+| T-65 | Ficha de **S-13 · Auditoría de sistemas** | DUET | BLOQUEADA | T-55 |
+| T-66 | Redactar el argumento comercial: por qué los servicios técnicos abren la puerta a los de gobierno | DUET | BLOQUEADA | T-64, T-65 |
+
+No se puede auditar lo que no está inventariado ni monitoreado. Esa dependencia
+técnica **es** el argumento de venta.
+
+---
+
 ## Cómo se reporta
 
 Un reporte de avance se escribe así, y nada más:

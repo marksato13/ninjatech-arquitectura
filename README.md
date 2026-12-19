@@ -25,6 +25,18 @@ sepa en una lectura dónde está cada cosa y qué sigue.
 | [`04-INGENIERIA-TRANSVERSAL.md`](04-INGENIERIA-TRANSVERSAL.md) | Datos, observabilidad, seguridad y entornos |
 | [`05-TABLERO/`](05-TABLERO/) | Qué se está haciendo ahora y qué sigue |
 | [`06-PARA-DUET.md`](06-PARA-DUET.md) | Instrucciones específicas para el agente de oficina |
+| [`07-SERVICIOS/`](07-SERVICIOS/) | El catálogo de servicios de infraestructura y seguridad |
+
+## Las dos mitades del negocio
+
+| | Qué es | Dónde |
+|---|---|---|
+| **Software** | Sistemas a medida para clientes | [`02-ARQUITECTURAS/`](02-ARQUITECTURAS/) |
+| **Servicios** | Infraestructura y seguridad gestionadas | [`07-SERVICIOS/`](07-SERVICIOS/) |
+
+Se tocan en un punto: la plataforma NinjaSec es el portal donde el cliente ve lo
+que los servicios producen. Esa es la pieza que convierte instalaciones sueltas
+en suscripción mensual.
 
 ## La regla que rige este repositorio
 

@@ -17,6 +17,7 @@ es donde se va el tiempo que no se factura.
 |---|---|
 | 18 dic 2026 | Monorepo de la Forja creado. Plantilla `landing-corporativo` con esquema de contenido validado, comprobación de enlaces muertos y CI en verde. |
 | 18 dic 2026 | Este repositorio de arquitectura, con los siete tipos de sistema documentados |
+| 18 dic 2026 | Catálogo de servicios abierto: 14 servicios identificados sobre los laboratorios existentes, con NetBox declarado fuente única de verdad |
 
 ## Qué bloquea ahora mismo
 
@@ -25,8 +26,14 @@ es donde se va el tiempo que no se factura.
 | Faltan los sitios de referencia visual | MARK (T-01) | Todo el bloque 1: seis tareas |
 | Falta decidir el stack del núcleo | MARK (T-11), tras T-10 | Todo el bloque 2 |
 
-Mientras tanto, el bloque 5 (comercial) y las investigaciones del bloque 3
-(facturación) **no dependen de nada** y se pueden hacer hoy.
+Mientras tanto, **no dependen de nada y se pueden hacer hoy**: el bloque 5
+(comercial), las investigaciones del bloque 3 (facturación electrónica) y las
+verificaciones T-50 a T-53 del bloque 6 (que el espinazo de servicios se
+sostenga).
+
+Esas tres son, por orden de impacto en el negocio: bloque 6 primero (convierte
+once laboratorios en catálogo vendible), bloque 3 después (convierte proyectos
+en suscripción), bloque 5 de fondo (libera horas todos los días).
 
 ## Lo que no se ha decidido
 
