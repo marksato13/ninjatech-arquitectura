@@ -22,14 +22,12 @@ es donde se va el tiempo que no se factura.
 | 19 dic 2026 | Facturación electrónica investigada (T-20 a T-23) con fuentes oficiales |
 | 19 dic 2026 | Especificaciones del núcleo: T-10, T-12, T-13 y matriz del portal T-31 |
 | 19 dic 2026 | Precios de la competencia (T-44) y plantillas de propuesta (T-45) |
+| 19 dic 2026 | Decisiones de MARK: núcleo sobre FastAPI (T-11), facturación por OSE (T-24), NetBox 4.5 con GLPI fuera del espinazo (T-54) |
 
 ## Qué bloquea ahora mismo
 
 | Bloqueo | Quién lo desbloquea | Qué desbloquea |
 |---|---|---|
-| GLPI dentro o fuera del espinazo, y versión de NetBox (4.5 es la única que prueban Ansible y el plugin de Zabbix) | MARK (T-54) | T-60, T-63 |
-| Camino de facturación | MARK (T-24) | T-25 |
-| Stack del núcleo | MARK (T-11) | T-14 |
 | Referencias visuales | MARK (T-01) | T-02 a T-06 |
 | Correo y calendario sin conectar | MARK | T-40 a T-43 |
 
@@ -37,11 +35,9 @@ es donde se va el tiempo que no se factura.
 
 | Pregunta abierta | Por qué importa |
 |---|---|
-| ¿NestJS aparte o extender el backend existente? | Dos stacks es el doble de mantenimiento. Hay que justificarlo o descartarlo. |
-| ¿Emisión directa a SUNAT u OSE? | Cambia el coste, el plazo y de quién es la responsabilidad |
 | ¿Dirección visual propia o derivada de referencias? | Decide seis tareas |
 | ¿Agregar al árbol "¿es la fuente oficial del stock o de la caja?"? | Hoy cualquier tienda cae en F (ERP) |
-| La Forja y la base E ya dicen NestJS | Hay que alinearlas cuando se decida T-11 |
+| La Forja y la base E ya dicen NestJS | Hay que alinearlas con la decisión de T-11 (FastAPI) |
 
 ## Principio de trabajo vigente
 

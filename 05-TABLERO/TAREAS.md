@@ -33,12 +33,11 @@ Si eres un agente buscando por dónde empezar, estas no dependen de nadie:
 
 | Área | Tareas libres |
 |---|---|
-| SEC | T-55 a T-58 · migrar material existente a la estructura (CODE) |
-| DEV | T-30 · portal (CODE) |
+| SEC | T-55 a T-58 · migrar material existente a la estructura (CODE) · T-60 · espinazo en el laboratorio (CODE) · T-63 · cómo la plataforma lee de NetBox, GLPI, Zabbix y Wazuh (DUET) |
+| DEV | T-14 · núcleo (CODE) · T-25 · facturación (CODE) · T-30 · portal (CODE) |
 
-**Para DUET no queda nada libre.** T-40 a T-43 esperan a que se conecten el
-correo y el calendario; el resto de tareas DUET dependen de decisiones de MARK
-(T-01, T-11, T-24, T-54).
+**Para DUET, lo único libre es T-63.** T-40 a T-43 esperan a que se conecten el
+correo y el calendario; el bloque 1 espera T-01 de MARK.
 
 ---
 
@@ -60,10 +59,10 @@ correo y el calendario; el resto de tareas DUET dependen de decisiones de MARK
 | ID | Tarea | Resp. | Estado | Depende de |
 |---|---|---|---|---|
 | T-10 | Comparar NestJS contra extender el backend FastAPI existente: coste de mantener dos stacks frente a la ganancia real | DUET | HECHA | — |
-| T-11 | Decidir el stack del núcleo | MARK | PENDIENTE | T-10 |
+| T-11 | Decidir el stack del núcleo | MARK | HECHA | T-10 |
 | T-12 | Especificar el modelo multi-empresa: aislamiento, identificador de organización, seguridad a nivel de fila | DUET | HECHA | — |
 | T-13 | Especificar roles y permisos según OWASP ASVS | DUET | HECHA | — |
-| T-14 | Implementar el núcleo: autenticación, multi-empresa, colas, auditoría | CODE | BLOQUEADA | T-11, T-12, T-13 |
+| T-14 | Implementar el núcleo: autenticación, multi-empresa, colas, auditoría | CODE | PENDIENTE | T-11, T-12, T-13 |
 
 ---
 
@@ -78,8 +77,8 @@ riesgo regulatorio: **nada se implementa sin la investigación hecha**.
 | T-21 | Comparar emisión directa a SUNAT contra usar un OSE: coste, tiempo de integración, responsabilidad | DUET | HECHA | T-20 |
 | T-22 | Documentar el formato: UBL 2.1, firma digital, qué se guarda del CDR | DUET | HECHA | T-20 |
 | T-23 | Definir el procedimiento de contingencia cuando SUNAT no responde | DUET | HECHA | T-21 |
-| T-24 | Decidir el camino de integración | MARK | PENDIENTE | T-21, T-23 |
-| T-25 | Implementar el módulo de facturación | CODE | BLOQUEADA | T-24 |
+| T-24 | Decidir el camino de integración | MARK | HECHA | T-21, T-23 |
+| T-25 | Implementar el módulo de facturación | CODE | PENDIENTE | T-24 |
 
 ---
 
@@ -124,7 +123,7 @@ que comprobarlo antes de escribir una sola ficha**, no después.
 | T-51 | Verificar la integración NetBox → Zabbix: alta y baja automática de hosts y plantillas | DUET | HECHA |
 | T-52 | Verificar la integración NetBox → GLPI: qué sincroniza, en qué sentido, y si está mantenida | DUET | HECHA |
 | T-53 | Verificar el despliegue de agentes Wazuh por Ansible sobre inventario de NetBox | DUET | HECHA |
-| T-54 | Decidir el espinazo definitivo con lo verificado. Si una integración no se sostiene, decidir el reemplazo | MARK | PENDIENTE |
+| T-54 | Decidir el espinazo definitivo con lo verificado. Si una integración no se sostiene, decidir el reemplazo | MARK | HECHA |
 
 **Regla para T-50 a T-53:** se reporta qué está **documentado oficialmente**,
 qué es de la comunidad y qué no existe. Una integración que solo aparece en un
@@ -153,7 +152,7 @@ sitios.** Si queda duplicado, el repositorio está peor que antes.
 | ID | Tarea | Resp. | Estado | Depende de |
 |---|---|---|---|---|
 | T-59 | Fichas comerciales de S-01, S-02 y S-05 | DUET | BLOQUEADA | T-55, T-56 |
-| T-60 | Implementar el espinazo en el laboratorio propio, de punta a punta | CODE | BLOQUEADA | T-54 |
+| T-60 | Implementar el espinazo en el laboratorio propio, de punta a punta | CODE | PENDIENTE | T-54 |
 | T-61 | Secciones de riesgos e incidentes, con lo aprendido en T-60 | DUET | BLOQUEADA | T-60 |
 
 Las fichas se escriben **con el material migrado**, no desde cero. Las secciones
@@ -165,7 +164,7 @@ implementación real sería especular.
 | ID | Tarea | Resp. | Estado | Depende de |
 |---|---|---|---|---|
 | T-62 | Especificar qué ve el cliente en su portal por cada servicio activo | DUET | BLOQUEADA | T-55 a T-59 |
-| T-63 | Especificar cómo la plataforma NinjaSec lee de NetBox, GLPI, Zabbix y Wazuh | DUET | BLOQUEADA | T-54 |
+| T-63 | Especificar cómo la plataforma NinjaSec lee de NetBox, GLPI, Zabbix y Wazuh | DUET | PENDIENTE | T-54 |
 
 **T-62 y T-63 son las que convierten instalaciones en suscripción.** Sin portal,
 el cliente paga una vez. Con portal, paga todos los meses porque todos los meses
@@ -201,6 +200,14 @@ Cerradas el 19 de diciembre de 2026.
 
 Con esto pasan a PENDIENTE las decisiones de MARK: T-11 (stack del núcleo),
 T-24 (directo a SUNAT, OSE o PSE) y T-54 (espinazo).
+
+## Decisiones de MARK
+
+| ID | Fecha | Decisión |
+|---|---|---|
+| T-11 | 19 dic 2026 | Extender el backend FastAPI existente. No se abre NestJS. |
+| T-24 | 19 dic 2026 | Integración por OSE: la empresa genera y firma el comprobante; el OSE lo valida y emite el CDR. |
+| T-54 | 19 dic 2026 | NetBox 4.5 como versión base. GLPI queda fuera del espinazo por ahora, solo como mesa de ayuda con su propio inventario. |
 
 ---
 
