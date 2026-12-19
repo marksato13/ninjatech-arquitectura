@@ -57,8 +57,41 @@ contenido y los tokens, nunca un archivo de código.**
 | Núcleo de servicios | base de C, E, F | Pendiente |
 | Facturación electrónica | módulo de F | Pendiente |
 | Portal de cliente | C | Pendiente. Se extrae de NinjaSec. |
-| Reservas y citas | C | Pendiente |
-| Comercio electrónico | C | Pendiente |
+
+---
+
+### Los siete repositorios base
+
+Uno por tipo de sistema. **Todos públicos.** Se clonan para arrancar un
+proyecto de cliente de ese tipo.
+
+Cada uno trae la estructura de carpetas con un `LEEME.md` dentro de cada una
+explicando qué va ahí, las reglas de oro del tipo, los extras que le son
+propios, `docs/`, `tests/` y CI.
+
+| Tipo | Repositorio | Arquitectura | Base de datos |
+|---|---|---|---|
+| **A** | [`base-web-corporativa`](https://github.com/marksato13/ninjatech-base-web-corporativa) | Estática, JAMstack | Ninguna |
+| **B** | [`base-portal-cms`](https://github.com/marksato13/ninjatech-base-portal-cms) | CMS desacoplado + caché | PostgreSQL + Redis + S3 |
+| **C** | [`base-portal-cliente`](https://github.com/marksato13/ninjatech-base-portal-cliente) | Monolito modular + BFF | PostgreSQL con RLS |
+| **D** | [`base-intranet`](https://github.com/marksato13/ninjatech-base-intranet) | Servicios + inicio de sesión único | PostgreSQL + documental |
+| **E** | [`base-crm`](https://github.com/marksato13/ninjatech-base-crm) | Orientada a eventos + colas | PostgreSQL + Redis |
+| **F** | [`base-erp`](https://github.com/marksato13/ninjatech-base-erp) | DDD + hexagonal | PostgreSQL estricta |
+| **G** | [`base-marketplace`](https://github.com/marksato13/ninjatech-base-marketplace) | Monorepo + tiempo real | PostgreSQL + Redis + geo |
+
+**Cómo se reparte el trabajo entre la Forja y las bases:**
+
+| | Qué contiene |
+|---|---|
+| **Forja** | Los paquetes compartidos: tokens, componentes, esquemas. El taller. |
+| **Las siete bases** | La estructura y las reglas de cada tipo. Los moldes. |
+
+Una base consume los paquetes de la Forja. No los duplica. El día que cambie un
+token, cambia en un sitio.
+
+**Las bases no tienen código todavía, y eso es deliberado.** Primero la
+estructura y las reglas, después la implementación. Escribir código antes de
+fijar la dirección visual produce código que hay que rehacer.
 
 ---
 
