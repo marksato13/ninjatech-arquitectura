@@ -15,6 +15,32 @@ identificador, nunca su título**, porque los títulos cambian.
 
 `PENDIENTE` · `EN CURSO` · `BLOQUEADA` · `HECHA`
 
+## Áreas
+
+| Área | Qué cubre | Bloques |
+|---|---|---|
+| **DEV** | Software: plantillas, núcleo, facturación, portal | 1, 2, 3, 4 |
+| **SEC** | Infraestructura y seguridad: el catálogo de servicios | 6 |
+| **GOB** | SGSI, auditoría, cumplimiento | 6 (final) |
+| **COM** | Comercial y administrativo | 5 |
+
+Hay además un bloque de deuda técnica y de decisiones sobre repositorios que
+**no vive aquí** por ser información sensible. Lo lleva Mark en disco.
+
+## Lo que está libre ahora mismo
+
+Si eres un agente buscando por dónde empezar, estas no dependen de nadie:
+
+| Área | Tareas libres |
+|---|---|
+| SEC | T-50, T-51, T-52, T-53 · verificar el espinazo |
+| SEC | T-55 a T-58 · migrar material existente a la estructura |
+| DEV | T-10, T-12, T-13 · núcleo · T-20 · facturación · T-30, T-31 · portal |
+| COM | T-40 a T-44 |
+
+**T-50 a T-53 es lo de mayor impacto**: convierte trece laboratorios parados en
+un catálogo vendible, y no depende de que nadie decida nada antes.
+
 ---
 
 ## Bloque 1 · Dirección visual
