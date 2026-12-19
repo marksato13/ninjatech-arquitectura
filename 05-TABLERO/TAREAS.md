@@ -33,10 +33,10 @@ Si eres un agente buscando por dónde empezar, estas no dependen de nadie:
 
 | Área | Tareas libres |
 |---|---|
-| SEC | T-55 a T-58 · migrar material existente a la estructura (CODE) · T-60 · espinazo en el laboratorio (CODE) · T-63 · cómo la plataforma lee de NetBox, GLPI, Zabbix y Wazuh (DUET) |
+| SEC | T-55 a T-58 · migrar material existente a la estructura (CODE) · T-60 · espinazo en el laboratorio (CODE) |
 | DEV | T-14 · núcleo (CODE) · T-25 · facturación (CODE) · T-30 · portal (CODE) |
 
-**Para DUET, lo único libre es T-63.** T-40 a T-43 esperan a que se conecten el
+**Para DUET no queda nada libre.** T-40 a T-43 esperan a que se conecten el
 correo y el calendario; el bloque 1 espera T-01 de MARK.
 
 ---
@@ -164,7 +164,7 @@ implementación real sería especular.
 | ID | Tarea | Resp. | Estado | Depende de |
 |---|---|---|---|---|
 | T-62 | Especificar qué ve el cliente en su portal por cada servicio activo | DUET | BLOQUEADA | T-55 a T-59 |
-| T-63 | Especificar cómo la plataforma NinjaSec lee de NetBox, GLPI, Zabbix y Wazuh | DUET | PENDIENTE | T-54 |
+| T-63 | Especificar cómo la plataforma NinjaSec lee de NetBox, GLPI, Zabbix y Wazuh | DUET | HECHA | T-54 |
 
 **T-62 y T-63 son las que convierten instalaciones en suscripción.** Sin portal,
 el cliente paga una vez. Con portal, paga todos los meses porque todos los meses
@@ -197,6 +197,7 @@ Cerradas el 19 de diciembre de 2026.
 | T-44 | https://claude.ai/artifact/RgtSpbger44gXDiHFJK2sh · Precios publicados en Lima |
 | T-45 | https://claude.ai/artifact/MqhodTPb9x8qUj6pXLsUoj · 4 plantillas completas + 5 cortas |
 | T-50 a T-53 | Reportes en el chat de Duet · Espinazo aguanta en 3 de 4 |
+| T-63 | https://claude.ai/artifact/1B1C8Q54XCV2MecvqCkUtG · 6 decisiones de MARK dentro del doc y 3 puntos a probar en T-60 |
 
 Con esto pasan a PENDIENTE las decisiones de MARK: T-11 (stack del núcleo),
 T-24 (directo a SUNAT, OSE o PSE) y T-54 (espinazo).
