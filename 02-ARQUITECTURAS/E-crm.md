@@ -20,8 +20,8 @@ vendedor ya volvió a su pantalla antes de que nada de eso ocurra.
 
 | | |
 |---|---|
-| Backend | NestJS |
-| Colas | BullMQ sobre Redis |
+| Backend | FastAPI (núcleo de Ninja Tech, T-11) |
+| Colas | Celery sobre Redis (recomendada en T-10, por confirmar) |
 | Base de datos | PostgreSQL + Redis |
 | Tiempo real | WebSocket para el tablero |
 

@@ -37,7 +37,6 @@ es donde se va el tiempo que no se factura.
 |---|---|
 | ¿Dirección visual propia o derivada de referencias? | Decide seis tareas |
 | ¿Agregar al árbol "¿es la fuente oficial del stock o de la caja?"? | Hoy cualquier tienda cae en F (ERP) |
-| La Forja y la base E ya dicen NestJS | Hay que alinearlas con la decisión de T-11 (FastAPI) |
 
 ## Principio de trabajo vigente
 
