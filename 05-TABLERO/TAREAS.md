@@ -105,23 +105,34 @@ que comprobarlo antes de escribir una sola ficha**, no después.
 qué es de la comunidad y qué no existe. Una integración que solo aparece en un
 blog de 2021 no es una integración: es un riesgo.
 
-### Después: las fichas
+### En paralelo: migrar lo que ya existe
+
+Los trece repositorios ya tienen la estructura estándar creada y **vacía**. La
+mayoría trae además material de runbook en carpetas con otros nombres.
+
+**Esto no es escribir, es migrar.** No depende de T-50 a T-54 y se puede hacer
+ya.
+
+| ID | Tarea | Resp. | Estado |
+|---|---|---|---|
+| T-55 | Migrar el material existente de **S-01 y S-02** a la estructura estándar | CODE | PENDIENTE |
+| T-56 | Migrar el de **S-05 · Automatización** | CODE | PENDIENTE |
+| T-57 | Migrar el de **S-03 · Monitoreo** y **S-04 · Detección** | CODE | PENDIENTE |
+| T-58 | Migrar el resto de servicios de red, identidad y nube | CODE | PENDIENTE |
+
+Regla de cada migración: **no puede quedar el mismo procedimiento en dos
+sitios.** Si queda duplicado, el repositorio está peor que antes.
+
+### Después: las fichas y el espinazo
 
 | ID | Tarea | Resp. | Estado | Depende de |
 |---|---|---|---|---|
-| T-55 | Ficha de **S-01 · Fuente de verdad** (NetBox) | DUET | BLOQUEADA | T-54 |
-| T-56 | Ficha de **S-02 · Mesa de ayuda e inventario** (GLPI) | DUET | BLOQUEADA | T-54 |
-| T-57 | Ficha de **S-05 · Automatización** (Ansible) | DUET | BLOQUEADA | T-54 |
-| T-58 | Ficha de **S-03 · Monitoreo** (Zabbix) | DUET | BLOQUEADA | T-55 |
-| T-59 | Ficha de **S-04 · Detección y respuesta** (Wazuh) | DUET | BLOQUEADA | T-55, T-57 |
+| T-59 | Fichas comerciales de S-01, S-02 y S-05 | DUET | BLOQUEADA | T-55, T-56 |
 | T-60 | Implementar el espinazo en el laboratorio propio, de punta a punta | CODE | BLOQUEADA | T-54 |
-| T-61 | Escribir las secciones de riesgos de las fichas, con lo aprendido en T-60 | DUET | BLOQUEADA | T-60 |
+| T-61 | Secciones de riesgos e incidentes, con lo aprendido en T-60 | DUET | BLOQUEADA | T-60 |
 
-**Las fichas 55 a 57 se escriben con el material que ya existe en los
-repositorios de laboratorio.** No se investiga desde cero: se convierte lo que
-hay al formato de [`../07-SERVICIOS/PLANTILLA-FICHA.md`](../07-SERVICIOS/PLANTILLA-FICHA.md).
-
-La sección 11 (riesgos) se deja vacía hasta T-61. Rellenarla antes de la primera
+Las fichas se escriben **con el material migrado**, no desde cero. Las secciones
+de riesgos e incidentes se dejan vacías hasta T-60: rellenarlas antes de una
 implementación real sería especular.
 
 ### Lo que conecta esto con el producto
