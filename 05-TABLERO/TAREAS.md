@@ -34,10 +34,12 @@ Si eres un agente buscando por dónde empezar, estas no dependen de nadie:
 | Área | Tareas libres |
 |---|---|
 | SEC | T-55 a T-58 · migrar material existente a la estructura (CODE) · T-60 · espinazo en el laboratorio (CODE) |
-| DEV | T-14 · núcleo (CODE) · T-25 · facturación (CODE) |
+| DEV | T-25 · facturación (CODE) · T-32 · extraer el portal como plantilla (CODE) |
 
 **Para DUET no queda nada libre.** T-40 a T-43 esperan a que se conecten el
 correo y el calendario; el bloque 1 espera T-01 de MARK.
+
+T-14 está EN CURSO: lo implementa Duet en `ninjatech-forja`, en una rama con PR.
 
 ---
 
@@ -62,7 +64,7 @@ correo y el calendario; el bloque 1 espera T-01 de MARK.
 | T-11 | Decidir el stack del núcleo | MARK | HECHA | T-10 |
 | T-12 | Especificar el modelo multi-empresa: aislamiento, identificador de organización, seguridad a nivel de fila | DUET | HECHA | — |
 | T-13 | Especificar roles y permisos según OWASP ASVS | DUET | HECHA | — |
-| T-14 | Implementar el núcleo: autenticación, multi-empresa, colas, auditoría | CODE | PENDIENTE | T-11, T-12, T-13 |
+| T-14 | Implementar el núcleo: autenticación, multi-empresa, colas, auditoría | CODE | EN CURSO | T-11, T-12, T-13 |
 
 ---
 
@@ -88,7 +90,7 @@ riesgo regulatorio: **nada se implementa sin la investigación hecha**.
 |---|---|---|---|---|
 | T-30 | Listar qué del portal actual de NinjaSec es reutilizable y qué es específico | CODE | HECHA | — |
 | T-31 | Especificar la matriz de aislamiento: qué ve cada rol, qué devuelve 404 | DUET | HECHA | — |
-| T-32 | Extraer el portal como plantilla | CODE | BLOQUEADA | T-30, T-31 |
+| T-32 | Extraer el portal como plantilla | CODE | PENDIENTE | T-30, T-31 |
 
 ---
 
@@ -193,7 +195,7 @@ Cerradas el 19 de diciembre de 2026.
 | T-12 | https://claude.ai/artifact/48wMUdwG7RNorEfbpPcw8u · Esquema compartido + RLS forzado |
 | T-13 | https://claude.ai/artifact/LyW4gy3vAS396ed8esQiAC · ASVS 5.0.0, nivel L2 + 5 de L3 |
 | T-20 a T-23 | Reportes en el chat de Duet · Fuentes oficiales SUNAT |
-| T-31 | https://claude.ai/artifact/J65VAZR7rWcKGcm4NEAJxs · 5 roles, 12 recursos, 19 pruebas |
+| T-31 | https://claude.ai/artifact/J65VAZR7rWcKGcm4NEAJxs · Actualizada a los dos roles de cliente aprobados |
 | T-44 | https://claude.ai/artifact/RgtSpbger44gXDiHFJK2sh · Precios publicados en Lima |
 | T-45 | https://claude.ai/artifact/MqhodTPb9x8qUj6pXLsUoj · 4 plantillas completas + 5 cortas |
 | T-50 a T-53 | Reportes en el chat de Duet · Espinazo aguanta en 3 de 4 |
