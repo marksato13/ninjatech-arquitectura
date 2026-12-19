@@ -34,7 +34,7 @@ Si eres un agente buscando por dónde empezar, estas no dependen de nadie:
 | Área | Tareas libres |
 |---|---|
 | SEC | T-55 a T-58 · migrar material existente a la estructura (CODE) · T-60 · espinazo en el laboratorio (CODE) |
-| DEV | T-14 · núcleo (CODE) · T-25 · facturación (CODE) · T-30 · portal (CODE) |
+| DEV | T-14 · núcleo (CODE) · T-25 · facturación (CODE) |
 
 **Para DUET no queda nada libre.** T-40 a T-43 esperan a que se conecten el
 correo y el calendario; el bloque 1 espera T-01 de MARK.
@@ -86,7 +86,7 @@ riesgo regulatorio: **nada se implementa sin la investigación hecha**.
 
 | ID | Tarea | Resp. | Estado | Depende de |
 |---|---|---|---|---|
-| T-30 | Listar qué del portal actual de NinjaSec es reutilizable y qué es específico | CODE | PENDIENTE | — |
+| T-30 | Listar qué del portal actual de NinjaSec es reutilizable y qué es específico | CODE | HECHA | — |
 | T-31 | Especificar la matriz de aislamiento: qué ve cada rol, qué devuelve 404 | DUET | HECHA | — |
 | T-32 | Extraer el portal como plantilla | CODE | BLOQUEADA | T-30, T-31 |
 
@@ -197,10 +197,14 @@ Cerradas el 19 de diciembre de 2026.
 | T-44 | https://claude.ai/artifact/RgtSpbger44gXDiHFJK2sh · Precios publicados en Lima |
 | T-45 | https://claude.ai/artifact/MqhodTPb9x8qUj6pXLsUoj · 4 plantillas completas + 5 cortas |
 | T-50 a T-53 | Reportes en el chat de Duet · Espinazo aguanta en 3 de 4 |
+| T-30 | https://claude.ai/artifact/6t2pqz3Ea442gWLxEKAuZj · Qué del portal actual se reutiliza y qué es específico |
 | T-63 | https://claude.ai/artifact/1B1C8Q54XCV2MecvqCkUtG · 6 decisiones de MARK dentro del doc y 3 puntos a probar en T-60 |
 
 Con esto pasan a PENDIENTE las decisiones de MARK: T-11 (stack del núcleo),
 T-24 (directo a SUNAT, OSE o PSE) y T-54 (espinazo).
+
+Las decisiones que dejan estos entregables están juntas, con recomendación, en
+https://claude.ai/artifact/SupcHr28EkT2xMuLWT4nnv. Quedan 20 pendientes.
 
 ## Decisiones de MARK
 
@@ -209,6 +213,11 @@ T-24 (directo a SUNAT, OSE o PSE) y T-54 (espinazo).
 | T-11 | 19 dic 2026 | Extender el backend FastAPI existente. No se abre NestJS. |
 | T-24 | 19 dic 2026 | Integración por OSE: la empresa genera y firma el comprobante; el OSE lo valida y emite el CDR. |
 | T-54 | 19 dic 2026 | NetBox 4.5 como versión base. GLPI queda fuera del espinazo por ahora, solo como mesa de ayuda con su propio inventario. |
+| T-12, T-30, T-63 | 19 dic 2026 | Aislamiento: base compartida con RLS forzado; base propia solo si el contrato lo exige. En la plantilla, `organization_id` es la empresa cliente. py-00 no se toca ahora. |
+| T-13 | 19 dic 2026 | Nivel de seguridad: ASVS L2 más cinco requisitos de L3. |
+| T-13, T-45 | 19 dic 2026 | MFA obligatoria también para usuarios cliente. |
+| T-12, T-13 | 19 dic 2026 | Acceso de soporte a la empresa del cliente: máximo 8 horas, renovable, aprobado por el administrador del cliente. |
+| T-30, T-31 | 19 dic 2026 | Dos roles de cliente: administrador y usuario. |
 
 ---
 
