@@ -33,13 +33,12 @@ Si eres un agente buscando por dónde empezar, estas no dependen de nadie:
 
 | Área | Tareas libres |
 |---|---|
-| SEC | T-50, T-51, T-52, T-53 · verificar el espinazo |
-| SEC | T-55 a T-58 · migrar material existente a la estructura |
-| DEV | T-10, T-12, T-13 · núcleo · T-20 · facturación · T-30, T-31 · portal |
-| COM | T-40 a T-44 |
+| SEC | T-55 a T-58 · migrar material existente a la estructura (CODE) |
+| DEV | T-30 · portal (CODE) |
 
-**T-50 a T-53 es lo de mayor impacto**: convierte trece laboratorios parados en
-un catálogo vendible, y no depende de que nadie decida nada antes.
+**Para DUET no queda nada libre.** T-40 a T-43 esperan a que se conecten el
+correo y el calendario; el resto de tareas DUET dependen de decisiones de MARK
+(T-01, T-11, T-24, T-54).
 
 ---
 
