@@ -60,10 +60,10 @@ un catálogo vendible, y no depende de que nadie decida nada antes.
 
 | ID | Tarea | Resp. | Estado | Depende de |
 |---|---|---|---|---|
-| T-10 | Comparar NestJS contra extender el backend FastAPI existente: coste de mantener dos stacks frente a la ganancia real | DUET | PENDIENTE | — |
-| T-11 | Decidir el stack del núcleo | MARK | BLOQUEADA | T-10 |
-| T-12 | Especificar el modelo multi-empresa: aislamiento, identificador de organización, seguridad a nivel de fila | DUET | PENDIENTE | — |
-| T-13 | Especificar roles y permisos según OWASP ASVS | DUET | PENDIENTE | — |
+| T-10 | Comparar NestJS contra extender el backend FastAPI existente: coste de mantener dos stacks frente a la ganancia real | DUET | HECHA | — |
+| T-11 | Decidir el stack del núcleo | MARK | PENDIENTE | T-10 |
+| T-12 | Especificar el modelo multi-empresa: aislamiento, identificador de organización, seguridad a nivel de fila | DUET | HECHA | — |
+| T-13 | Especificar roles y permisos según OWASP ASVS | DUET | HECHA | — |
 | T-14 | Implementar el núcleo: autenticación, multi-empresa, colas, auditoría | CODE | BLOQUEADA | T-11, T-12, T-13 |
 
 ---
@@ -75,11 +75,11 @@ riesgo regulatorio: **nada se implementa sin la investigación hecha**.
 
 | ID | Tarea | Resp. | Estado | Depende de |
 |---|---|---|---|---|
-| T-20 | Investigar el requisito legal vigente en Perú: qué comprobantes, qué empresas están obligadas, desde cuándo | DUET | PENDIENTE | — |
-| T-21 | Comparar emisión directa a SUNAT contra usar un OSE: coste, tiempo de integración, responsabilidad | DUET | PENDIENTE | T-20 |
-| T-22 | Documentar el formato: UBL 2.1, firma digital, qué se guarda del CDR | DUET | PENDIENTE | T-20 |
-| T-23 | Definir el procedimiento de contingencia cuando SUNAT no responde | DUET | PENDIENTE | T-21 |
-| T-24 | Decidir el camino de integración | MARK | BLOQUEADA | T-21, T-23 |
+| T-20 | Investigar el requisito legal vigente en Perú: qué comprobantes, qué empresas están obligadas, desde cuándo | DUET | HECHA | — |
+| T-21 | Comparar emisión directa a SUNAT contra usar un OSE: coste, tiempo de integración, responsabilidad | DUET | HECHA | T-20 |
+| T-22 | Documentar el formato: UBL 2.1, firma digital, qué se guarda del CDR | DUET | HECHA | T-20 |
+| T-23 | Definir el procedimiento de contingencia cuando SUNAT no responde | DUET | HECHA | T-21 |
+| T-24 | Decidir el camino de integración | MARK | PENDIENTE | T-21, T-23 |
 | T-25 | Implementar el módulo de facturación | CODE | BLOQUEADA | T-24 |
 
 ---
@@ -89,7 +89,7 @@ riesgo regulatorio: **nada se implementa sin la investigación hecha**.
 | ID | Tarea | Resp. | Estado | Depende de |
 |---|---|---|---|---|
 | T-30 | Listar qué del portal actual de NinjaSec es reutilizable y qué es específico | CODE | PENDIENTE | — |
-| T-31 | Especificar la matriz de aislamiento: qué ve cada rol, qué devuelve 404 | DUET | PENDIENTE | — |
+| T-31 | Especificar la matriz de aislamiento: qué ve cada rol, qué devuelve 404 | DUET | HECHA | — |
 | T-32 | Extraer el portal como plantilla | CODE | BLOQUEADA | T-30, T-31 |
 
 ---
@@ -104,8 +104,8 @@ Lo que Duet puede hacer solo, sin esperar a nadie. **Es donde más rinde.**
 | T-41 | Borradores de respuesta a clientes, para revisión. Sin enviar. | DUET | PENDIENTE |
 | T-42 | Cierre de semana: a qué se comprometió, qué quedó abierto | DUET | PENDIENTE |
 | T-43 | Conversaciones con clientes paradas más de una semana | DUET | PENDIENTE |
-| T-44 | Investigar qué cobra la competencia en Lima por cada tipo de sistema del catálogo | DUET | PENDIENTE |
-| T-45 | Redactar una plantilla de propuesta comercial por tipo de sistema | DUET | BLOQUEADA (T-44) |
+| T-44 | Investigar qué cobra la competencia en Lima por cada tipo de sistema del catálogo | DUET | HECHA |
+| T-45 | Redactar una plantilla de propuesta comercial por tipo de sistema | DUET | HECHA |
 
 ---
 
@@ -121,11 +121,11 @@ que comprobarlo antes de escribir una sola ficha**, no después.
 
 | ID | Tarea | Resp. | Estado |
 |---|---|---|---|
-| T-50 | Verificar la integración NetBox → Ansible: inventario dinámico. Qué se instala, qué versión, qué limitaciones | DUET | PENDIENTE |
-| T-51 | Verificar la integración NetBox → Zabbix: alta y baja automática de hosts y plantillas | DUET | PENDIENTE |
-| T-52 | Verificar la integración NetBox → GLPI: qué sincroniza, en qué sentido, y si está mantenida | DUET | PENDIENTE |
-| T-53 | Verificar el despliegue de agentes Wazuh por Ansible sobre inventario de NetBox | DUET | PENDIENTE |
-| T-54 | Decidir el espinazo definitivo con lo verificado. Si una integración no se sostiene, decidir el reemplazo | MARK | BLOQUEADA (T-50 a T-53) |
+| T-50 | Verificar la integración NetBox → Ansible: inventario dinámico. Qué se instala, qué versión, qué limitaciones | DUET | HECHA |
+| T-51 | Verificar la integración NetBox → Zabbix: alta y baja automática de hosts y plantillas | DUET | HECHA |
+| T-52 | Verificar la integración NetBox → GLPI: qué sincroniza, en qué sentido, y si está mantenida | DUET | HECHA |
+| T-53 | Verificar el despliegue de agentes Wazuh por Ansible sobre inventario de NetBox | DUET | HECHA |
+| T-54 | Decidir el espinazo definitivo con lo verificado. Si una integración no se sostiene, decidir el reemplazo | MARK | PENDIENTE |
 
 **Regla para T-50 a T-53:** se reporta qué está **documentado oficialmente**,
 qué es de la comunidad y qué no existe. Una integración que solo aparece en un
@@ -182,6 +182,26 @@ ve algo.
 
 No se puede auditar lo que no está inventariado ni monitoreado. Esa dependencia
 técnica **es** el argumento de venta.
+
+---
+
+## Entregables de Duet
+
+Cerradas el 19 de diciembre de 2026.
+
+| ID | Entregable |
+|---|---|
+| T-10 | https://claude.ai/artifact/VU7RxHdJbysZ5V6gNrE2tD · Recomienda extender FastAPI |
+| T-12 | https://claude.ai/artifact/48wMUdwG7RNorEfbpPcw8u · Esquema compartido + RLS forzado |
+| T-13 | https://claude.ai/artifact/LyW4gy3vAS396ed8esQiAC · ASVS 5.0.0, nivel L2 + 5 de L3 |
+| T-20 a T-23 | Reportes en el chat de Duet · Fuentes oficiales SUNAT |
+| T-31 | https://claude.ai/artifact/J65VAZR7rWcKGcm4NEAJxs · 5 roles, 12 recursos, 19 pruebas |
+| T-44 | https://claude.ai/artifact/RgtSpbger44gXDiHFJK2sh · Precios publicados en Lima |
+| T-45 | https://claude.ai/artifact/MqhodTPb9x8qUj6pXLsUoj · 4 plantillas completas + 5 cortas |
+| T-50 a T-53 | Reportes en el chat de Duet · Espinazo aguanta en 3 de 4 |
+
+Con esto pasan a PENDIENTE las decisiones de MARK: T-11 (stack del núcleo),
+T-24 (directo a SUNAT, OSE o PSE) y T-54 (espinazo).
 
 ---
 
