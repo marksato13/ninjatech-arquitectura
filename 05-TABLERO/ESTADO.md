@@ -1,6 +1,15 @@
 # Estado
 
-**Última actualización:** 19 de diciembre de 2026
+**Revisión documental del 21 de diciembre de 2026.** El corte previo de decisiones es del 19 de diciembre. Los PR enlazados muestran el estado actual de cada entrega.
+
+| Tarea | Evidencia de Forja al corte | Qué queda por validar |
+|---|---|---|
+| T-01 | [PR 2](https://github.com/marksato13/ninjatech-forja/pull/2) con referencias visuales | Aceptación de la dirección visual. |
+| T-14 | [PR 1](https://github.com/marksato13/ninjatech-forja/pull/1) en borrador | Pruebas de adopción del núcleo y alcance pendiente. |
+| T-25 | [PR 3](https://github.com/marksato13/ninjatech-forja/pull/3) en borrador | Comprobar la primera operación y el comportamiento ante rechazo y reintento. |
+| T-32 | [PR 4](https://github.com/marksato13/ninjatech-forja/pull/4) para despliegue | Demostrar un portal independiente con datos ficticios. |
+
+La actividad en una rama indica trabajo iniciado. El cierre requiere evidencia de aceptación. Las reglas para elegir el alcance están en [Evolución](../08-EVOLUCION.md).
 
 ## En qué estamos
 
@@ -36,7 +45,7 @@ es donde se va el tiempo que no se factura.
 | Pregunta abierta | Por qué importa |
 |---|---|
 | ¿Dirección visual propia o derivada de referencias? | Decide seis tareas |
-| ¿Agregar al árbol "¿es la fuente oficial del stock o de la caja?"? | Hoy cualquier tienda cae en F (ERP) |
+| ¿Qué sistema controla stock y caja en la siguiente tienda? | Validar con el negocio el [criterio por operación](../02-ARQUITECTURAS/README.md) antes de elegir la base. |
 
 ## Principio de trabajo vigente
 

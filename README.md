@@ -20,12 +20,13 @@ sepa en una lectura dónde está cada cosa y qué sigue.
 |---|---|
 | [`00-MAPA-DE-SISTEMAS.md`](00-MAPA-DE-SISTEMAS.md) | Qué sistemas existen y en qué estado está cada uno |
 | [`01-ESTANDARES.md`](01-ESTANDARES.md) | Qué estándares seguimos y de dónde salen |
-| [`02-ARQUITECTURAS/`](02-ARQUITECTURAS/) | La arquitectura exacta de cada tipo de sistema |
-| [`03-CAPAS-BASE.md`](03-CAPAS-BASE.md) | Lo que lleva todo proyecto, sin excepción |
+| [`02-ARQUITECTURAS/`](02-ARQUITECTURAS/) | Cómo clasificar un producto mixto por las operaciones que controla |
+| [`03-CAPAS-BASE.md`](03-CAPAS-BASE.md) | Qué responsabilidades revisar y qué capas necesita el recorrido |
 | [`04-INGENIERIA-TRANSVERSAL.md`](04-INGENIERIA-TRANSVERSAL.md) | Datos, observabilidad, seguridad y entornos |
 | [`05-TABLERO/`](05-TABLERO/) | Qué se está haciendo ahora y qué sigue |
 | [`06-PARA-DUET.md`](06-PARA-DUET.md) | Instrucciones específicas para el agente de oficina |
 | [`07-SERVICIOS/`](07-SERVICIOS/) | El catálogo de servicios de infraestructura y seguridad |
+| [`08-EVOLUCION.md`](08-EVOLUCION.md) | Cuándo modificar un flujo, sustituir una tecnología o extraer un servicio |
 
 ## Las dos mitades del negocio
 
