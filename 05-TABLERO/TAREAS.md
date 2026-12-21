@@ -34,7 +34,7 @@ Si eres un agente buscando por dónde empezar, estas no dependen de nadie:
 | Área | Tareas libres |
 |---|---|
 | SEC | T-55 a T-58 · migrar material existente a la estructura (CODE) · T-60 · espinazo en el laboratorio (CODE) |
-| DEV | T-25 · facturación (CODE) · T-32 · extraer el portal como plantilla (CODE) |
+| DEV | Coordinar con los responsables de T-25 y T-32 antes de iniciar cambios. Ambos tienen una primera entrega en revisión. |
 
 **Para DUET no queda nada libre.** T-40 a T-43 esperan a que se conecten el
 correo y el calendario; el bloque 1 espera T-01 de MARK.
@@ -80,7 +80,7 @@ riesgo regulatorio: **nada se implementa sin la investigación hecha**.
 | T-22 | Documentar el formato: UBL 2.1, firma digital, qué se guarda del CDR | DUET | HECHA | T-20 |
 | T-23 | Definir el procedimiento de contingencia cuando SUNAT no responde | DUET | HECHA | T-21 |
 | T-24 | Decidir el camino de integración | MARK | HECHA | T-21, T-23 |
-| T-25 | Implementar el módulo de facturación | CODE | PENDIENTE | T-24 |
+| T-25 | Implementar el módulo de facturación · [primer tramo](https://github.com/marksato13/ninjatech-forja/pull/3) | CODE | EN CURSO | T-24 |
 
 ---
 
@@ -90,7 +90,7 @@ riesgo regulatorio: **nada se implementa sin la investigación hecha**.
 |---|---|---|---|---|
 | T-30 | Listar qué del portal actual de NinjaSec es reutilizable y qué es específico | CODE | HECHA | — |
 | T-31 | Especificar la matriz de aislamiento: qué ve cada rol, qué devuelve 404 | DUET | HECHA | — |
-| T-32 | Extraer el portal como plantilla | CODE | PENDIENTE | T-30, T-31 |
+| T-32 | Extraer el portal como plantilla · [kit de despliegue](https://github.com/marksato13/ninjatech-forja/pull/4) | CODE | EN CURSO | T-30, T-31 |
 
 ---
 

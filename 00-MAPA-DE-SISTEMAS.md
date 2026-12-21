@@ -9,8 +9,18 @@ Qué existe en NinjaTech, de qué tipo es y en qué estado está.
 
 ## Productos propios
 
-### Plataforma NinjaSec
-**Tipo C** (portal de cliente) con backoffice.
+### Plataforma Ninja Tech (NinjaSec)
+**Tipo C** (portal de cliente) con panel interno y funciones de varios escenarios.
+
+| Operación | Tipo | Límite |
+|---|---|---|
+| Presentar una oferta y recibir consultas | A | La información pública se mantiene separada del expediente del cliente. |
+| Gestionar destacados | B parcial | Un editor de destacados cubre una fracción del proceso editorial. Borradores y aprobación general quedan como evolución. |
+| Consultar pedidos o entregas | C | Cliente por empresa y aliado por asignación. |
+| Coordinar equipo y aprobaciones | D | Acciones según responsabilidades y alcance del módulo. |
+| Seguir consultas y ofertas | E | Distinguir la consulta inicial de una cotización aprobable. |
+
+Los hitos de pago o una orden de trabajo por sí solos no acreditan un ERP contable. Para decidir el alcance, identificar quién mantiene el registro definitivo. [Evaluación por flujo](08-EVOLUCION.md).
 
 Plataforma multi-tenant para gestionar clientes, dispositivos, revisiones de
 seguridad, tickets, leads y portal de cliente. Es el producto principal.
@@ -23,8 +33,7 @@ seguridad, tickets, leads y portal de cliente. Es el producto principal.
 | Despliegue | Docker Compose |
 | Estado | **En producción.** Funcionando y en uso. |
 
-Cumple ya: monolito modular por dominios, API aislada, control de acceso por
-rol, auditoría de mutaciones, aislamiento por organización.
+El código se organiza por dominios e incluye API, permisos y auditoría. Cada recorrido debe acreditar el alcance por organización y los eventos efectivamente registrados.
 
 ---
 
@@ -54,9 +63,9 @@ contenido y los tokens, nunca un archivo de código.**
 | Plantilla | Tipo | Estado |
 |---|---|---|
 | `landing-corporativo` | A | Andamiaje listo. Falta la dirección visual. |
-| Núcleo de servicios | base de C, E, F | Pendiente |
-| Facturación electrónica | módulo de F | Pendiente |
-| Portal de cliente | C | Pendiente. Se extrae de NinjaSec. |
+| Núcleo de servicios | base de C, E, F | [Primera entrega en revisión](https://github.com/marksato13/ninjatech-forja/pull/1). |
+| Facturación electrónica | módulo de F | [Primer tramo en revisión](https://github.com/marksato13/ninjatech-forja/pull/3). |
+| Portal de cliente | C | [Kit de despliegue en revisión](https://github.com/marksato13/ninjatech-forja/pull/4). Falta demostrar el portal completo en un segundo proyecto. |
 
 ---
 
@@ -86,8 +95,7 @@ propios, `docs/`, `tests/` y CI.
 | **Forja** | Los paquetes compartidos: tokens, componentes, esquemas. El taller. |
 | **Las siete bases** | La estructura y las reglas de cada tipo. Los moldes. |
 
-Una base consume los paquetes de la Forja. No los duplica. El día que cambie un
-token, cambia en un sitio.
+La integración con paquetes compartidos es el objetivo. El consumidor debe fijar una versión y probar sus cambios de marca y rutas. Al corte del 21 de diciembre de 2026 las siete bases eran estructuras documentadas y el árbol principal de Forja aún no contenía `paquetes/ui` ni `paquetes/tokens`. La tabla anterior describe arquitecturas de referencia, sujetas al [alcance de cada operación](02-ARQUITECTURAS/README.md).
 
 **Las bases no tienen código todavía, y eso es deliberado.** Primero la
 estructura y las reglas, después la implementación. Escribir código antes de

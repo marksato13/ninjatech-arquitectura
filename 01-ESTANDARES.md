@@ -1,78 +1,43 @@
-# Estándares que seguimos
+# Referencias de ingeniería y cómo aplicarlas
 
-Nada de lo que hay aquí es invención propia. Cada decisión de estructura viene
-de un estándar reconocido, y se cita para que cualquiera pueda ir a la fuente y
-discutirla.
+[Mapa de sistemas](00-MAPA-DE-SISTEMAS.md) · [Capas](03-CAPAS-BASE.md) · [Operación](04-INGENIERIA-TRANSVERSAL.md) · [Cómo evaluar un cambio](08-EVOLUCION.md)
 
-Un estándar citado se puede rebatir. Una decisión sin fuente solo se puede
-obedecer.
+Hay tres niveles de decisión. Una especificación fija un lenguaje común, una guía propone patrones y el equipo elige convenciones para cada proyecto. La ruta `features/`, por ejemplo, es una convención. Al adoptar una práctica, indicar qué problema resuelve, la fuente, la versión relevante y una prueba.
 
----
+## Diseño y frontend
 
-## 1 · Interfaz y sistema de diseño
-
-| Estándar | Autor / cuerpo | Qué nos obliga |
+| Referencia | En qué ayuda | Evidencia que pedir |
 |---|---|---|
-| **Atomic Design** | Brad Frost | Dividir la interfaz en átomos (botón, campo), moléculas (buscador), organismos (cabecera), plantillas y páginas. De ahí nace `componentes/ui/`. |
-| **Design Tokens** | W3C Design Tokens Community Group; Salesforce Lightning | Color, tipografía y espaciado viven en archivos propios (`tokens.json`, variables CSS), no incrustados en componentes. Es lo que permite reusar un sistema entre proyectos y entre Figma y el código. |
-| **WCAG 2.2** | W3C | Contraste mínimo, operación por teclado, foco visible, nombres accesibles. No es opcional ni es "para después". |
+| [Atomic Design · Brad Frost](https://atomicdesign.bradfrost.com/chapter-2/) | Distinguir componentes básicos, combinaciones y páginas. Empezar con los que se repiten. | Una etiqueta de estado se reconoce en tabla, ficha y pantalla pequeña. |
+| [Design Tokens Community Group · formato 2025.10](https://www.designtokens.org/tr/2025.10/) | Compartir nombres semánticos de color, espaciado y tipografía. Es un informe de grupo comunitario. | Cambiar la marca en el origen y verificar foco, contraste y estados. |
+| [WCAG 2.2 · W3C](https://www.w3.org/TR/WCAG22/) | Fijar criterios verificables de accesibilidad. Acordar nivel y alcance. | Recorrer el formulario con teclado, identificar errores y volver al campo. |
+| [Bulletproof React](https://github.com/alan2207/bulletproof-react/blob/master/docs/project-structure.md) y [Feature-Sliced Design](https://feature-sliced.design/docs/reference/layers) | Elegir una organización por función y fijar dependencias permitidas. | Sustituir una vista sin duplicar llamadas HTTP ni reglas de negocio. |
+| [Screaming Architecture · Robert C. Martin](https://blog.cleancoder.com/uncle-bob/2011/09/30/Screaming-Architecture.html) | Conservar el vocabulario del negocio incluso dentro de un framework. | Una persona nueva ubica la conversión de una cotización a orden. |
 
-**Consecuencia práctica:** si para cambiar el color de marca de un proyecto hay
-que tocar más de un archivo, los tokens están mal hechos.
+## Negocio e integración
 
----
-
-## 2 · Arquitectura de frontend
-
-| Estándar | Autor | Qué nos obliga |
+| Referencia | Aplicación | Comprobación |
 |---|---|---|
-| **Bulletproof React** | Alan Alickovic | Estructura por funcionalidad (`features/`), capa de API aislada, estado y pruebas separados. Referencia principal para apps escalables. |
-| **Feature-Sliced Design** | Comunidad FSD | Capas estrictas: `app`, `pages`, `widgets`, `features`, `entities`, `shared`. Para portales y CRMs complejos, donde el crecimiento por funcionalidad se desordena solo. |
-| **Screaming Architecture** | Robert C. Martin | Las carpetas de primer nivel deben gritar **de qué trata el negocio** (`facturacion/`, `inventario/`, `clientes/`), no qué framework se usó. |
+| [Service Layer](https://martinfowler.com/eaaCatalog/serviceLayer.html) y [patrones empresariales de Fowler](https://martinfowler.com/eaaCatalog/) | Reunir la operación y definir su transacción. Incorporar repositorios o bloqueo cuando simplifiquen un riesgo real. | Dos confirmaciones concurrentes tienen un único efecto. |
+| [Contextos delimitados de DDD](https://martinfowler.com/bliki/BoundedContext.html) | Definir quién es responsable de cada término. Una solicitud de servicio y una orden aprobada tienen estados diferentes. | Contrato de traspaso con responsable y regla de rechazo. |
+| [Arquitectura hexagonal · Cockburn](https://alistair.cockburn.us/hexagonal-architecture/) y [Clean Architecture](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html) | Aislar la política de negocio del proveedor cuando tenga sentido. | Cambiar el transporte del correo manteniendo la vigencia y el uso único del enlace. |
+| [Enterprise Integration Patterns · receptor idempotente](https://www.enterpriseintegrationpatterns.com/patterns/messaging/IdempotentReceiver.html) | Identificar entregas repetidas y efectos ya aplicados. | La misma notificación recibida dos veces produce una sola transición. |
+| [OpenAPI](https://spec.openapis.org/oas/latest.html) | Publicar operaciones, esquemas y errores para consumidores identificados. | Comparar versiones y ejecutar el consumidor anterior con la API candidata. |
 
-**Consecuencia práctica:** si al abrir el repositorio lo primero que se ve es
-`components/`, `hooks/` y `utils/`, el proyecto grita «React». Debería gritar
-«facturación».
+## Operación, seguridad y arquitectura
 
----
-
-## 3 · Backend y sistemas empresariales
-
-| Estándar | Autor | Qué nos obliga |
-|---|---|---|
-| **Patterns of Enterprise Application Architecture** | Martin Fowler · [catálogo](https://martinfowler.com/eaaCatalog/) | Service Layer (las reglas de negocio no viven en el controlador), Repository (la base de datos se aísla), Optimistic / Pessimistic Lock (control de concurrencia). |
-| **Domain-Driven Design** | Eric Evans | Dividir en contextos delimitados. Ventas, Contabilidad y Almacén son mini-sistemas con contratos entre ellos, no tablas sueltas de un mismo saco. |
-| **Clean Architecture** | Robert C. Martin | El núcleo del negocio no conoce la base de datos ni el framework. |
-| **Arquitectura Hexagonal** | Alistair Cockburn | Todo lo externo (pasarela de pago, correo, API de terceros) entra por un adaptador, nunca directo. De ahí `adapters/` e `integrations/`. |
-| **Enterprise Integration Patterns** | Gregor Hohpe y Bobby Woolf | Cómo se diseñan webhooks, colas y sincronización entre sistemas. |
-
-**Consecuencia práctica:** si cambiar de proveedor de correo obliga a tocar
-código de negocio, el adaptador no existe.
-
----
-
-## 4 · Operación, nube y seguridad
-
-| Estándar | Cuerpo | Qué nos obliga |
-|---|---|---|
-| **The Twelve-Factor App** | Comunidad cloud | Configuración por variables de entorno, logs a la salida estándar, procesos sin estado, paridad entre entornos. |
-| **OWASP ASVS** | OWASP | Cómo se estructura autenticación, control de acceso por rol y auditoría inalterable. |
-| **OWASP Top 10** | OWASP | El mínimo que se revisa antes de exponer algo a internet. |
-| **Well-Architected Framework** | AWS · Google Cloud · Azure | Cuándo toca CDN, almacenamiento de objetos, caché y alta disponibilidad. |
-
-**Consecuencia práctica:** una clave en el repositorio es un incumplimiento, no
-un descuido.
-
----
-
-## 5 · Qué estándar domina cada rol
-
-Si en algún momento hay que contratar o repartir trabajo, estos son los términos
-exactos que se piden:
-
-| Rol | Debe dominar |
+| Referencia | Qué adoptar según el escenario |
 |---|---|
-| Diseño UI/UX | Atomic Design · Design Tokens · WCAG |
-| Frontend | Bulletproof React · Feature-Sliced Design · gestión de estado |
-| Backend | Clean Architecture · DDD · patrones de Fowler |
-| DevOps / Nube | Twelve-Factor · CI/CD · OWASP Top 10 y ASVS |
+| [Twelve-Factor](https://12factor.net/es/) y [OpenTelemetry](https://opentelemetry.io/docs/concepts/signals/) | Configuración por ambiente, procesos reproducibles y señales útiles para diagnosticar fallos. |
+| [OWASP ASVS](https://github.com/OWASP/ASVS) y [OWASP Top 10](https://owasp.org/www-project-top-ten/) | El Top 10 sirve para orientar riesgos. Elegir requisitos versionados de ASVS y registrar verificación y excepciones. Evitar declarar cumplimiento sin evaluación. |
+| [AWS](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html), [Google Cloud](https://cloud.google.com/architecture/framework) y [Azure](https://learn.microsoft.com/en-us/azure/well-architected/) | Revisar fiabilidad, operación, seguridad y coste. Anotar el límite observado antes de introducir un componente de infraestructura. |
+| [C4](https://c4model.com/diagrams), [arc42](https://github.com/arc42/arc42-template) y [MADR](https://github.com/adr/madr) | Mostrar contexto y contenedores, documentar restricciones y registrar decisiones. Para un cambio pequeño basta una ficha breve. |
+
+## Qué entrega cada especialidad
+
+- **Diseño y frontend** entregan flujo, estados, accesibilidad y prueba del consumidor.
+- **Backend y datos** entregan contrato, reglas de autorización, transacción, migración y manejo de reintentos.
+- **Plataforma y QA** entregan ambiente reproducible, pruebas, señales de alerta, recuperación y límites de lo verificado.
+- **Producto y negocio** acuerdan el resultado, las exclusiones y quién puede aceptar o revertir el cambio.
+
+Cada equipo puede cubrir varios roles. Registrar la responsabilidad concreta en la [ficha de evolución](08-EVOLUCION.md).

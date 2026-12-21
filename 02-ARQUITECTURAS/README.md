@@ -1,51 +1,37 @@
 # Arquitecturas por tipo de sistema
 
-Un archivo por tipo. Cada uno empieza diciendo **cuándo NO usarlo**, porque el
-error caro no es elegir mal la tecnología: es elegir una arquitectura
-desproporcionada.
+[Mapa de sistemas](../00-MAPA-DE-SISTEMAS.md) · [Decisiones y cambios](../08-EVOLUCION.md)
+
+Se clasifica cada operación por el dato que controla. Un producto puede combinar varias letras. Definir la principal por el resultado contratado y documentar las interfaces con las secundarias.
 
 ## Árbol de decisión
 
-Se recorre de arriba abajo y se para en la primera que dé «sí».
-
-```
-¿Un error de datos cuesta dinero real?
-│  (stock negativo, caja descuadrada, factura mal emitida)
-└── SÍ ──────────────────────────────────────────► F · ERP
-
-¿Hay dos lados que transaccionan entre sí y tú cobras comisión?
-└── SÍ ──────────────────────────────────────────► G · Marketplace
-
-¿El trabajo es seguir conversaciones y cerrar ventas?
-└── SÍ ──────────────────────────────────────────► E · CRM
-
-¿Quién entra es personal interno de UNA empresa?
-└── SÍ ──────────────────────────────────────────► D · Intranet
-
-¿Alguien inicia sesión y ve datos SUYOS?
-└── SÍ ──────────────────────────────────────────► C · Portal de cliente
-
-¿El contenido cambia cada semana y lo edita el cliente?
-└── SÍ ──────────────────────────────────────────► B · Portal / CMS
-
-En cualquier otro caso ────────────────────────► A · Web corporativa
-```
+1. Identifica el resultado y quién tiene permiso de confirmarlo. Señala el sistema que conserva el dato definitivo.
+2. Si el producto decide saldos, existencias o documentos contables, aplica los controles de **F** a esa escritura. Si otro sistema confirma, documenta el intercambio y la conciliación.
+3. Si intervienen dos partes independientes que publican, contratan o liquidan, evalúa **G**. Distingue coordinación, cobro y administración del saldo.
+4. Para el resto, separa seguimiento comercial **E**, trabajo interno **D**, autoservicio externo **C**, publicación editorial **B** y presencia pública **A**.
+5. Elige el componente mínimo que completa el primer recorrido. Registra las necesidades que justificarían ampliar la base.
 
 ## Cuadro comparativo
 
-| Tipo | Prioridad | Arquitectura | Base de datos |
-|---|---|---|---|
-| **A** Web corporativa | Velocidad y posicionamiento | Estática (SSG) | Ninguna. JSON o Markdown. |
-| **B** Portal / CMS | Lectura rápida y multimedia | CMS desacoplado + caché | Relacional + Redis + CDN |
-| **C** Portal de cliente | Seguridad y autoservicio | Monolito modular + API | Relacional |
-| **D** Intranet | Integración interna | Servicios + SSO corporativo | Relacional + documental |
-| **E** CRM | Automatización | Orientada a eventos + colas | Relacional + Redis |
-| **F** ERP | Integridad y auditoría | DDD + hexagonal | Relacional estricta |
-| **G** Marketplace | Tiempo real y doble rol | Monorepo + WebSocket | Relacional + Redis + geo |
+| Tipo y ficha de referencia | Qué debe funcionar primero | Qué se puede diferir hasta tener evidencia |
+|---|---|---|
+| [A · Web corporativa](A-web-corporativa.md) | Publicar una oferta rápida y accesible, recibir una consulta. | Sesiones y editor propio si la actualización es ocasional. |
+| [B · Portal y CMS](B-portal-cms.md) | Preparar, revisar, publicar y recuperar una versión. | CMS desacoplado, búsqueda dedicada, Redis o CDN por volumen y canales. |
+| [C · Portal de cliente](C-portal-cliente.md) | Mostrar información privada según titular y organización. | Backend específico por interfaz si hay consumidores con necesidades distintas. |
+| [D · Intranet](D-intranet.md) | Aprobar una solicitud con autorización interna y bajas controladas. | Servicios independientes si tienen equipos o disponibilidad diferentes. |
+| [E · CRM](E-crm.md) | Asignar una oportunidad y hacer seguimiento hasta el cierre. | Cola distribuida cuando haya reintentos durables o saturación medible. |
+| [F · ERP](F-erp.md) | Cerrar una transacción consistente y rastreable bajo concurrencia. | Extracción de dominios hasta estabilizar sus límites y conciliación. |
+| [G · Marketplace](G-marketplace.md) | Coordinar dos roles, reserva y confirmación sin duplicados. | Actualización en tiempo real, geolocalización y reparto de pagos según contrato. |
+
+Las tecnologías de cada ficha son alternativas de referencia. El alcance aprobado de cada caso especifica cuáles aplicar, cuáles omitir y cómo demostrar el resultado.
+
+## Dos casos para calibrar
+
+**Una tienda con ERP externo.** El catálogo es A o B, el historial de pedidos es C y la gestión del stock pertenece al ERP. Ante un corte de conexión, conservar el estado «pendiente de confirmación» y conciliar con el ERP antes de comprometer unidades.
+
+**Una consultora.** La web A capta una consulta, el equipo E trabaja la oportunidad, el panel interno D coordina la entrega y el portal C comparte evidencia autorizada. Incorporar B si se delega la edición. Los datos privados de entrega requieren una autorización independiente para aparecer como caso público.
 
 ## Lo que todos comparten
 
-Sea cual sea el tipo, aplica siempre [`../03-CAPAS-BASE.md`](../03-CAPAS-BASE.md)
-e [`../04-INGENIERIA-TRANSVERSAL.md`](../04-INGENIERIA-TRANSVERSAL.md).
-
-Las arquitecturas se eligen. Las capas base no.
+Revisar [capas](../03-CAPAS-BASE.md) y [operación](../04-INGENIERIA-TRANSVERSAL.md). El [mapa](../00-MAPA-DE-SISTEMAS.md) enlaza cada repositorio base. Una carpeta preparada y una plantilla ejecutable representan niveles de avance diferentes.
