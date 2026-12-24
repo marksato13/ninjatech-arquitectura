@@ -24,7 +24,8 @@ caiga.
 
 ```
 contenido/
-  sitio.json          Todo lo que el sitio dice. Validado con esquema.
+  sitio.json          Todo lo que el sitio dice. Si falta un dato, falla el build,
+                      no la presentación ante el cliente.
 componentes/
   ui/                 Átomos y moléculas
   secciones/          Organismos: portada, servicios, preguntas
@@ -32,6 +33,8 @@ app/                  Rutas
 lib/
   analitica.ts        Carga diferida, respetando consentimiento
   seo.ts              Metadatos, OpenGraph, datos estructurados
+  formularios.ts      Envío por webhook
+publico/              Imágenes, siempre con ancho y alto declarados
 ```
 
 ## Extras propios de este tipo

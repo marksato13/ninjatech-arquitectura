@@ -24,10 +24,10 @@ sesión que la empresa ya usa.
 
 ```
 modules/
-  directorio/
-  documentos/
-  aprobaciones/
-  comunicados/
+  directorio/         Quién es quién, su área y a quién reporta
+  documentos/         Qué versión está vigente y quién la aprobó
+  aprobaciones/       Quién aprueba, en qué orden y qué pasa si no responde
+  comunicados/        Avisos internos y a quién llegan
 integrations/
   sso/                Único punto de entrada de identidad
 ```
@@ -44,9 +44,14 @@ se acuerda de tu sistema. Eso es un hallazgo de auditoría, y es tuyo.
 
 | Extra | Por qué |
 |---|---|
-| **Búsqueda interna** | Una intranet sin buscador es una carpeta compartida con más pasos |
+| **Búsqueda interna** | Sobre documentos, personas y comunicados. Una intranet sin buscador es una carpeta compartida con más pasos |
 | **Flujos de aprobación** | Quién aprueba qué, en qué orden, y qué pasa si no responde |
 | **Control de versiones documental** | Qué versión está vigente y quién la aprobó |
+
+## Diseño
+
+Funcional y rápido. Se usa para trabajar, así que la productividad va antes que el
+impacto visual.
 
 ## Por qué se plantilla mal
 

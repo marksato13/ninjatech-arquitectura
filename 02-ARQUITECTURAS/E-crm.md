@@ -29,10 +29,10 @@ vendedor ya volvió a su pantalla antes de que nada de eso ocurra.
 
 ```
 features/
-  leads/
-  pipelines/
-  actividades/
-  contactos/
+  leads/              Captación, calificación y asignación
+  pipelines/          Embudos y etapas
+  actividades/        Llamadas, correos y reuniones por contacto
+  contactos/          Personas y empresas
 events/
   listeners/          Qué reacciona a qué
 queues/
@@ -57,7 +57,7 @@ tardando.
 | Extra | Por qué |
 |---|---|
 | **Motor de notificaciones** | Un solo sitio que decide qué se envía, por qué canal y a quién |
-| **Integraciones y webhooks** | Pasarelas, Make, n8n, telefonía. Cada una tras su adaptador. |
+| **Integraciones y webhooks** | Pasarelas, Make, n8n, telefonía. Cada una tras su adaptador: cambiar de proveedor de WhatsApp o correo no toca el código de negocio. |
 | **Reintentos con espera creciente** | Una API caída no puede perder un lead |
 
 ## Diseño

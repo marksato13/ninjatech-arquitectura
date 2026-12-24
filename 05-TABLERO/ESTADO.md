@@ -46,7 +46,7 @@ es donde se va el tiempo que no se factura.
 | Pregunta abierta | Por qué importa |
 |---|---|
 | ¿Qué OSE se usa? | Sin él no se puede probar la emisión real (T-25) |
-| ¿Se archivan los siete repositorios base? | Evitaría dos puntos de partida. Antes hay que traer aquí sus reglas propias |
+| ¿Se archivan los siete repositorios base? | Evitaría dos puntos de partida. Sus reglas ya están en [`02-ARQUITECTURAS/`](../02-ARQUITECTURAS/). Falta decidir qué se rescata del código del [PR 1 de la base A](https://github.com/marksato13/ninjatech-base-web-corporativa/pull/1) |
 | ¿Qué sistema controla stock y caja en la siguiente tienda? | Validar con el negocio el [criterio por operación](../02-ARQUITECTURAS/README.md) antes de elegir la base. |
 
 ## Principio de trabajo vigente

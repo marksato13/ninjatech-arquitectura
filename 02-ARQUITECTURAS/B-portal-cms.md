@@ -28,12 +28,14 @@ editores vive separado de la web pública.
 app/
   [categoria]/[slug]/   Rutas dinámicas
 services/
-  cms.ts                Única puerta al gestor de contenidos
+  cms.ts                Única puerta al gestor. Ninguna pantalla lo llama directo
+schemas/                Validación de lo que devuelve el gestor
 componentes/
   bloques/              Un componente por tipo de bloque del editor
 lib/
   cache.ts              Política de caché y de invalidación
   busqueda.ts           Índice y consultas
+  almacenamiento.ts     Subida a S3 o R2
 ```
 
 ## Extras propios de este tipo
@@ -53,6 +55,8 @@ lib/
    nuevo se añade en los dos sitios a la vez o no se añade.
 3. La invalidación de caché se diseña el primer día, no cuando el cliente
    reclame que su artículo no aparece.
+4. Lo que devuelve el gestor se valida antes de mostrarlo: puede cambiar sin
+   avisar.
 
 ## Diseño
 
