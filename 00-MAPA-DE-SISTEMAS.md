@@ -69,37 +69,27 @@ contenido y los tokens, nunca un archivo de código.**
 
 ---
 
-### Los siete repositorios base
+### Los siete tipos de sistema
 
-Uno por tipo de sistema. **Todos públicos.** Sirven para consultar la
-estructura y las reglas de cada tipo. No tienen código: un proyecto nuevo parte de
-la Forja si existe su plantilla.
+Cada tipo tiene su documento con la estructura de carpetas, las reglas de oro y
+los extras que le son propios. Un proyecto nuevo parte de la Forja si existe su
+plantilla. Si no existe, se organiza con el documento de su tipo.
 
-Cada uno trae la estructura de carpetas con un `LEEME.md` dentro de cada una
-explicando qué va ahí, las reglas de oro del tipo, los extras que le son
-propios, `docs/`, `tests/` y CI.
-
-| Tipo | Repositorio | Arquitectura | Base de datos |
+| Tipo | Documento | Arquitectura | Base de datos |
 |---|---|---|---|
-| **A** | [`base-web-corporativa`](https://github.com/marksato13/ninjatech-base-web-corporativa) | Estática, JAMstack | Ninguna |
-| **B** | [`base-portal-cms`](https://github.com/marksato13/ninjatech-base-portal-cms) | CMS desacoplado + caché | PostgreSQL + Redis + S3 |
-| **C** | [`base-portal-cliente`](https://github.com/marksato13/ninjatech-base-portal-cliente) | Monolito modular + BFF | PostgreSQL con RLS |
-| **D** | [`base-intranet`](https://github.com/marksato13/ninjatech-base-intranet) | Servicios + inicio de sesión único | PostgreSQL + documental |
-| **E** | [`base-crm`](https://github.com/marksato13/ninjatech-base-crm) | Orientada a eventos + colas | PostgreSQL + Redis |
-| **F** | [`base-erp`](https://github.com/marksato13/ninjatech-base-erp) | DDD + hexagonal | PostgreSQL estricta |
-| **G** | [`base-marketplace`](https://github.com/marksato13/ninjatech-base-marketplace) | Monorepo + tiempo real | PostgreSQL + Redis + geo |
+| **A** | [Web corporativa](02-ARQUITECTURAS/A-web-corporativa.md) | Estática, JAMstack | Ninguna |
+| **B** | [Portal de contenidos](02-ARQUITECTURAS/B-portal-cms.md) | CMS desacoplado + caché | PostgreSQL + Redis + S3 |
+| **C** | [Portal de cliente](02-ARQUITECTURAS/C-portal-cliente.md) | Monolito modular + BFF | PostgreSQL con RLS |
+| **D** | [Intranet](02-ARQUITECTURAS/D-intranet.md) | Servicios + inicio de sesión único | PostgreSQL + documental |
+| **E** | [CRM](02-ARQUITECTURAS/E-crm.md) | Orientada a eventos + colas | PostgreSQL + Redis |
+| **F** | [ERP](02-ARQUITECTURAS/F-erp.md) | DDD + hexagonal | PostgreSQL estricta |
+| **G** | [Marketplace](02-ARQUITECTURAS/G-marketplace.md) | Monorepo + tiempo real | PostgreSQL + Redis + geo |
 
-**Cómo se reparte el trabajo entre la Forja y las bases:**
+El proyecto que copia una plantilla anota en su `PLAN.md` la versión de la Forja y prueba sus cambios de marca y rutas. La Forja ya contiene `paquetes/tokens`; `paquetes/ui` está previsto. La tabla anterior describe arquitecturas de referencia, sujetas al [alcance de cada operación](02-ARQUITECTURAS/README.md).
 
-| | Qué contiene |
-|---|---|
-| **Forja** | Los paquetes compartidos: tokens, componentes, esquemas. El taller. |
-| **Las siete bases** | La estructura y las reglas de cada tipo. Los moldes. |
-
-La integración con paquetes compartidos es el objetivo. El proyecto que copia una plantilla anota en su `PLAN.md` la versión de la Forja y prueba sus cambios de marca y rutas. Al 24 de diciembre de 2026 las siete bases son estructuras documentadas. La Forja ya contiene `paquetes/tokens`; `paquetes/ui` está previsto. La tabla anterior describe arquitecturas de referencia, sujetas al [alcance de cada operación](02-ARQUITECTURAS/README.md).
-
-**Las bases no tienen código en su rama principal.** El código reutilizable se
-escribe en la Forja, para no mantener dos versiones de lo mismo.
+Los siete repositorios `ninjatech-base-*` se archivaron el 24 de diciembre de 2026.
+Sus reglas están en estos documentos y el código reutilizable se escribe en la Forja,
+para no mantener dos versiones de lo mismo.
 
 ---
 

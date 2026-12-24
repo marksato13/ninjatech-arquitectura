@@ -220,6 +220,7 @@ https://claude.ai/artifact/SupcHr28EkT2xMuLWT4nnv. Quedan 20 pendientes.
 | T-30, T-31 | 19 dic 2026 | Dos roles de cliente: administrador y usuario. |
 | T-04 | 24 dic 2026 | Sistema de diseño de la Forja aprobado. |
 | T-14, T-25, T-32 | 24 dic 2026 | En pausa hasta que un proyecto de cliente las pida. |
+| — | 24 dic 2026 | Archivar los siete repositorios `ninjatech-base-*`. La Forja es el único punto de partida del código. |
 
 ---
 

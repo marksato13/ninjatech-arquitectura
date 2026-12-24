@@ -33,6 +33,7 @@ es donde se va el tiempo que no se factura.
 | 19 dic 2026 | Precios de la competencia (T-44) y plantillas de propuesta (T-45) |
 | 19 dic 2026 | Decisiones de MARK: núcleo sobre FastAPI (T-11), facturación por OSE (T-24), NetBox 4.5 con GLPI fuera del espinazo (T-54) |
 | 24 dic 2026 | Dirección visual completa, de T-01 a T-06: referencias medidas, sistema de diseño aprobado, tokens e interfaz de la landing |
+| 24 dic 2026 | Los siete repositorios `ninjatech-base-*` archivados. Sus reglas pasaron a [`02-ARQUITECTURAS/`](../02-ARQUITECTURAS/) y lo útil de su código, a la landing de la Forja |
 
 ## Qué bloquea ahora mismo
 
@@ -46,7 +47,6 @@ es donde se va el tiempo que no se factura.
 | Pregunta abierta | Por qué importa |
 |---|---|
 | ¿Qué OSE se usa? | Sin él no se puede probar la emisión real (T-25) |
-| ¿Se archivan los siete repositorios base? | Evitaría dos puntos de partida. Sus reglas ya están en [`02-ARQUITECTURAS/`](../02-ARQUITECTURAS/). Falta decidir qué se rescata del código del [PR 1 de la base A](https://github.com/marksato13/ninjatech-base-web-corporativa/pull/1) |
 | ¿Qué sistema controla stock y caja en la siguiente tienda? | Validar con el negocio el [criterio por operación](../02-ARQUITECTURAS/README.md) antes de elegir la base. |
 
 ## Principio de trabajo vigente

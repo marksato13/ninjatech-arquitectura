@@ -34,4 +34,4 @@ Las tecnologías de cada ficha son alternativas de referencia. El alcance aproba
 
 ## Lo que todos comparten
 
-Revisar [capas](../03-CAPAS-BASE.md) y [operación](../04-INGENIERIA-TRANSVERSAL.md). El [mapa](../00-MAPA-DE-SISTEMAS.md) enlaza cada repositorio base. Una carpeta preparada y una plantilla ejecutable representan niveles de avance diferentes.
+Revisar [capas](../03-CAPAS-BASE.md) y [operación](../04-INGENIERIA-TRANSVERSAL.md). El [mapa](../00-MAPA-DE-SISTEMAS.md) indica qué plantillas de la Forja están listas. Una estructura documentada y una plantilla ejecutable representan niveles de avance diferentes.
