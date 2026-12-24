@@ -11,7 +11,7 @@ Para cada flujo anotar responsable, expectativa de servicio, riesgo, evidencia y
 | Cambios de esquema | Migraciones versionadas, revisadas y probadas. Elegir la herramienta del stack, por ejemplo [Alembic](https://alembic.sqlalchemy.org/en/latest/tutorial.html) para SQLAlchemy. | Una base nueva y una copia sintética de la versión anterior llegan al esquema esperado. |
 | Cambio incompatible | Agregar el campo nuevo, admitir ambas versiones, completar datos, validar y después retirar el anterior. Definir reparación hacia delante cuando una reversión pierda datos. | El consumidor anterior sigue operando durante la transición y se ensaya el regreso antes del retiro. |
 | Dinero | Importe [decimal exacto](https://www.postgresql.org/docs/16/datatype-numeric.html) o unidades menores enteras, moneda y política de redondeo por operación. | Suma de líneas, impuestos y total coinciden. Probar límites y conciliación. |
-| Tiempo | Distinguir [instante, fecha civil y zona](https://www.postgresql.org/docs/16/datatype-datetime.html). Guardar instantes en UTC y conservar la zona de cortes comerciales y recurrencias. | El vencimiento de una oferta no cambia de día al consultarla desde otra zona. |
+| Tiempo | Distinguir [instante, fecha civil y zona](https://www.postgresql.org/docs/16/datatype-datetime.html). Guardar instantes en UTC, mostrarlos en la zona del usuario (`America/Lima` en Perú) y conservar la zona de cortes comerciales y recurrencias. | El vencimiento de una oferta no cambia de día al consultarla desde otra zona. |
 | Concurrencia | Aplicar transacción y restricción, versión optimista o bloqueo según la regla. Reintento con identificador de operación. | Dos confirmaciones concurrentes producen un único movimiento válido. |
 | Aislamiento | Autorizar el objeto con el contexto de organización en consultas, adjuntos, exportaciones y tareas. Evaluar [políticas por fila](https://www.postgresql.org/docs/16/ddl-rowsecurity.html) como protección adicional. | Probar con dos organizaciones, el rol real de aplicación y usuarios de distinto alcance. |
 | Retención | Acordar por clase de dato qué se corrige, anonimiza, anula o elimina, con validación del responsable correspondiente. | La trazabilidad exigida sobrevive sin conservar información personal innecesaria. |
@@ -47,6 +47,8 @@ Los [secretos](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management
 | API | Comparar contrato, probar cliente anterior, permisos y errores | Mantener temporalmente el contrato compatible. |
 | Tarea externa | Éxito, caída, reintento y entrega repetida | Pausar consumidor y conciliar operaciones pendientes antes de reanudar. |
 | Datos | Migración desde versiones soportadas, concurrencia y restauración | Aplicar el procedimiento ensayado para ese cambio. |
+
+**Qué probar primero.** Unitarias para reglas de negocio y utilidades, integración para comprobar que las capas se entienden y extremo a extremo para los caminos que el cliente recorre. Empezar por los caminos críticos, no por el 100 % de cobertura.
 
 Registrar cada control como **pasó**, **falló** o **no ejecutado** con motivo y evidencia. Una prueba omitida deja un riesgo que el responsable debe conocer.
 

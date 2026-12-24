@@ -26,13 +26,13 @@ aislado que se comunica con los demás por contratos estrictos.
 
 ```
 domains/
-  inventario/
-  facturacion/
-  compras/
-  contabilidad/
+  inventario/         Stock, almacenes y movimientos
+  facturacion/        Comprobantes electrónicos
+  compras/            Órdenes, recepciones y proveedores
+  contabilidad/       Asientos, plan de cuentas y cierres
 shared/
   audit-logs/         Registro inalterable
-  tenancy/            Aislamiento multi-empresa
+  tenancy/            Aislamiento multi-empresa. Toda consulta filtra por empresa
   money/              Tipos de dinero. Nunca flotante.
 jobs/
   reportes/           PDF y Excel pesados, en segundo plano
@@ -52,6 +52,10 @@ cuándo. Solo se añade, nunca se edita.
 
 **4 · El dinero en `DECIMAL` o en céntimos enteros.** Jamás en coma flotante.
 `0.1 + 0.2` no es `0.3`, y eso descuadra una caja.
+
+Las reglas de negocio viven en la capa de servicio, no en el controlador. La tasa
+del IGV se guarda con su fecha de vigencia y el redondeo tributario se define una
+sola vez.
 
 ## Extras propios de este tipo
 

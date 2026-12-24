@@ -36,8 +36,8 @@ packages/
 modules/
   matching/           Cómo se cruza oferta con demanda
   escrow-payments/    Retención y liberación de fondos
-  reputacion/
-realtime/
+  reputacion/         Reseñas, verificación de identidad y disputas
+realtime/             Estado de la transacción, en vivo a los dos lados
 ```
 
 ## Regla de oro
@@ -53,7 +53,7 @@ el comprador no puede ver, no hay forma de depurarlo.
 
 | Pieza | Por qué cuesta |
 |---|---|
-| **Pagos retenidos** | El dinero no es tuyo mientras está retenido. Equivocarse aquí es un problema legal, no un bug. |
+| **Pagos retenidos** | La pasarela reparte entre plataforma y vendedor, y retiene hasta que se cumple la entrega. El dinero no es tuyo mientras está retenido. Equivocarse aquí es un problema legal, no un bug. |
 | **Confianza** | Reseñas, verificación de identidad, resolución de disputas. Sin esto nadie transacciona. |
 | **El problema del arranque** | Sin vendedores no hay compradores y sin compradores no hay vendedores |
 

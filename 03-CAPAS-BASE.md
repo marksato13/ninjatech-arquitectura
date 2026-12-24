@@ -34,7 +34,7 @@ tests/
   cotizaciones                aceptación, permisos y concurrencia
 ```
 
-La interfaz solicita la operación. El servicio controla que una cotización aún esté vigente y se confirme una sola vez. El proveedor de correo puede fallar después. La aplicación conserva el resultado comercial y permite reintentar únicamente la notificación.
+Las llamadas a la API van en su propia capa, un archivo por dominio, nunca dentro de un botón. La interfaz solicita la operación. El servicio controla que una cotización aún esté vigente y se confirme una sola vez. El proveedor de correo puede fallar después. La aplicación conserva el resultado comercial y permite reintentar únicamente la notificación.
 
 ## 3 · Gestión de estado
 
@@ -53,7 +53,7 @@ En una API con varios lenguajes, registrar el esquema en [OpenAPI](https://spec.
 
 ## 5 · Utilidades y reglas
 
-Colocar formato de moneda, fecha y traducción de errores en utilidades pequeñas. Conservar cálculo de precio, tasas vigentes y fecha de vencimiento en el dominio responsable. Guardar la moneda y definir precisión y redondeo. Distinguir instantes UTC de fechas civiles y de horarios pactados en una zona. [Criterios de datos y migración](04-INGENIERIA-TRANSVERSAL.md).
+Colocar formato de moneda, fecha, traducción de errores y validación de RUC y DNI en utilidades pequeñas. Conservar cálculo de precio, tasas vigentes y fecha de vencimiento en el dominio responsable. Guardar la moneda y definir precisión y redondeo. Distinguir instantes UTC de fechas civiles y de horarios pactados en una zona. [Criterios de datos y migración](04-INGENIERIA-TRANSVERSAL.md).
 
 ## 6 · Estados de interfaz
 

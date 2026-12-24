@@ -27,15 +27,16 @@ necesita, en vez de que el navegador haga seis llamadas.
 
 ```
 features/
-  auth/
-  perfil/
-  documentos/
-  pagos/
-  tickets/
+  auth/               Entrada, recuperación de clave, sesión y refresco
+  perfil/             Datos del cliente y sus contactos
+  documentos/         Descarga con enlaces firmados
+  pagos/              Estado de pagos y comprobantes
+  tickets/            Solicitudes de soporte y su seguimiento
 services/
-  api/
+  api/                Un archivo por dominio
 middleware/
-  rbac.ts             Rol y pertenencia, en una sola puerta
+  rbac.ts             Rol y pertenencia, en una sola puerta.
+                      Toda ruta protegida pasa por aquí
 ```
 
 ## Lo que de verdad decide si esto funciona
