@@ -1,21 +1,21 @@
 # Estado
 
-**Revisión documental del 21 de diciembre de 2026.** El corte previo de decisiones es del 19 de diciembre. Los PR enlazados muestran el estado actual de cada entrega.
+**Revisión documental del 24 de diciembre de 2026.** Los PR enlazados muestran el estado actual de cada entrega.
 
 | Tarea | Evidencia de Forja al corte | Qué queda por validar |
 |---|---|---|
-| T-01 | [PR 2](https://github.com/marksato13/ninjatech-forja/pull/2) con referencias visuales | Aceptación de la dirección visual. |
-| T-14 | [PR 1](https://github.com/marksato13/ninjatech-forja/pull/1) en borrador | Pruebas de adopción del núcleo y alcance pendiente. |
-| T-25 | [PR 3](https://github.com/marksato13/ninjatech-forja/pull/3) en borrador | Comprobar la primera operación y el comportamiento ante rechazo y reintento. |
-| T-32 | [PR 4](https://github.com/marksato13/ninjatech-forja/pull/4) para despliegue | Demostrar un portal independiente con datos ficticios. |
+| T-06 | [PR 11](https://github.com/marksato13/ninjatech-forja/pull/11), landing con su sistema de diseño | Lector de pantalla, Firefox, Safari y un móvil real. Falta el icono del sitio. |
+| T-14 | [PR 1](https://github.com/marksato13/ninjatech-forja/pull/1) y [PR 6](https://github.com/marksato13/ninjatech-forja/pull/6), en pausa | Pruebas de adopción del núcleo y alcance pendiente. |
+| T-25 | [PR 3](https://github.com/marksato13/ninjatech-forja/pull/3), en pausa | Comprobar la primera operación y el comportamiento ante rechazo y reintento. |
+| T-32 | [PR 4](https://github.com/marksato13/ninjatech-forja/pull/4), en pausa | Demostrar un portal independiente con datos ficticios. |
 
 La actividad en una rama indica trabajo iniciado. El cierre requiere evidencia de aceptación. Las reglas para elegir el alcance están en [Evolución](../08-EVOLUCION.md).
 
 ## En qué estamos
 
-Arrancando la **Forja**: el conjunto de sistemas base reutilizables. La primera
-plantilla tiene el andamiaje técnico terminado y verificado, y está esperando
-dirección visual para poder construir la interfaz.
+La primera plantilla de la **Forja**, `landing-corporativo`, está lista para
+adaptarse a un cliente. El núcleo, la facturación y el despliegue quedan en pausa
+hasta que un proyecto los pida: así no se construye sin comprador.
 
 En paralelo, poniendo a Claude Duet a cubrir lo comercial y administrativo, que
 es donde se va el tiempo que no se factura.
@@ -32,19 +32,21 @@ es donde se va el tiempo que no se factura.
 | 19 dic 2026 | Especificaciones del núcleo: T-10, T-12, T-13 y matriz del portal T-31 |
 | 19 dic 2026 | Precios de la competencia (T-44) y plantillas de propuesta (T-45) |
 | 19 dic 2026 | Decisiones de MARK: núcleo sobre FastAPI (T-11), facturación por OSE (T-24), NetBox 4.5 con GLPI fuera del espinazo (T-54) |
+| 24 dic 2026 | Dirección visual completa, de T-01 a T-06: referencias medidas, sistema de diseño aprobado, tokens e interfaz de la landing |
 
 ## Qué bloquea ahora mismo
 
 | Bloqueo | Quién lo desbloquea | Qué desbloquea |
 |---|---|---|
-| Referencias visuales | MARK (T-01) | T-02 a T-06 |
+| Un proyecto de cliente que use el núcleo, la facturación o el portal | MARK | T-14, T-25 y T-32 |
 | Correo y calendario sin conectar | MARK | T-40 a T-43 |
 
 ## Lo que no se ha decidido
 
 | Pregunta abierta | Por qué importa |
 |---|---|
-| ¿Dirección visual propia o derivada de referencias? | Decide seis tareas |
+| ¿Qué OSE se usa? | Sin él no se puede probar la emisión real (T-25) |
+| ¿Se archivan los siete repositorios base? | Evitaría dos puntos de partida. Antes hay que traer aquí sus reglas propias |
 | ¿Qué sistema controla stock y caja en la siguiente tienda? | Validar con el negocio el [criterio por operación](../02-ARQUITECTURAS/README.md) antes de elegir la base. |
 
 ## Principio de trabajo vigente

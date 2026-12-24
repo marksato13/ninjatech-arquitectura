@@ -34,12 +34,10 @@ Si eres un agente buscando por dónde empezar, estas no dependen de nadie:
 | Área | Tareas libres |
 |---|---|
 | SEC | T-55 a T-58 · migrar material existente a la estructura (CODE) · T-60 · espinazo en el laboratorio (CODE) |
-| DEV | Coordinar con los responsables de T-25 y T-32 antes de iniciar cambios. Ambos tienen una primera entrega en revisión. |
+| DEV | Ninguna. T-14, T-25 y T-32 esperan un proyecto de cliente que las pida. |
 
 **Para DUET no queda nada libre.** T-40 a T-43 esperan a que se conecten el
-correo y el calendario; el bloque 1 espera T-01 de MARK.
-
-T-14 está EN CURSO: lo implementa Duet en `ninjatech-forja`, en una rama con PR.
+correo y el calendario. El bloque 1 está cerrado.
 
 ---
 
@@ -47,12 +45,12 @@ T-14 está EN CURSO: lo implementa Duet en `ninjatech-forja`, en una rama con PR
 
 | ID | Tarea | Resp. | Estado | Depende de |
 |---|---|---|---|---|
-| T-01 | Elegir de 2 a 4 sitios de referencia, con una frase de qué se le envidia a cada uno | MARK | PENDIENTE | — |
-| T-02 | Medir las referencias: escala tipográfica, interlineado, medida de línea, espaciado, paleta, radios, duraciones y curvas | DUET | BLOQUEADA | T-01 |
-| T-03 | Redactar el sistema de diseño propio, con una línea de porqué por decisión | DUET | BLOQUEADA | T-02 |
-| T-04 | Aprobar el sistema de diseño | MARK | BLOQUEADA | T-03 |
-| T-05 | Convertir el sistema aprobado en tokens | CODE | BLOQUEADA | T-04 |
-| T-06 | Construir la interfaz de `landing-corporativo` sobre los tokens | CODE | BLOQUEADA | T-05 |
+| T-01 | Elegir de 2 a 4 sitios de referencia, con una frase de qué se le envidia a cada uno · [PR 2](https://github.com/marksato13/ninjatech-forja/pull/2) | MARK | HECHA | — |
+| T-02 | Medir las referencias: escala tipográfica, interlineado, medida de línea, espaciado, paleta, radios, duraciones y curvas · [PR 8](https://github.com/marksato13/ninjatech-forja/pull/8) | DUET | HECHA | T-01 |
+| T-03 | Redactar el sistema de diseño propio, con una línea de porqué por decisión · [PR 9](https://github.com/marksato13/ninjatech-forja/pull/9) | DUET | HECHA | T-02 |
+| T-04 | Aprobar el sistema de diseño · [PR 9](https://github.com/marksato13/ninjatech-forja/pull/9) | MARK | HECHA | T-03 |
+| T-05 | Convertir el sistema aprobado en tokens · [PR 10](https://github.com/marksato13/ninjatech-forja/pull/10) | CODE | HECHA | T-04 |
+| T-06 | Construir la interfaz de `landing-corporativo` sobre los tokens · [PR 11](https://github.com/marksato13/ninjatech-forja/pull/11) | CODE | HECHA | T-05 |
 
 ---
 
@@ -64,7 +62,7 @@ T-14 está EN CURSO: lo implementa Duet en `ninjatech-forja`, en una rama con PR
 | T-11 | Decidir el stack del núcleo | MARK | HECHA | T-10 |
 | T-12 | Especificar el modelo multi-empresa: aislamiento, identificador de organización, seguridad a nivel de fila | DUET | HECHA | — |
 | T-13 | Especificar roles y permisos según OWASP ASVS | DUET | HECHA | — |
-| T-14 | Implementar el núcleo: autenticación, multi-empresa, colas, auditoría | CODE | EN CURSO | T-11, T-12, T-13 |
+| T-14 | Implementar el núcleo: autenticación, multi-empresa, colas, auditoría | CODE | BLOQUEADA: falta un proyecto que lo pida | T-11, T-12, T-13 |
 
 ---
 
@@ -80,7 +78,7 @@ riesgo regulatorio: **nada se implementa sin la investigación hecha**.
 | T-22 | Documentar el formato: UBL 2.1, firma digital, qué se guarda del CDR | DUET | HECHA | T-20 |
 | T-23 | Definir el procedimiento de contingencia cuando SUNAT no responde | DUET | HECHA | T-21 |
 | T-24 | Decidir el camino de integración | MARK | HECHA | T-21, T-23 |
-| T-25 | Implementar el módulo de facturación · [primer tramo](https://github.com/marksato13/ninjatech-forja/pull/3) | CODE | EN CURSO | T-24 |
+| T-25 | Implementar el módulo de facturación · [primer tramo](https://github.com/marksato13/ninjatech-forja/pull/3) | CODE | BLOQUEADA: falta un proyecto que lo pida | T-24 |
 
 ---
 
@@ -90,7 +88,7 @@ riesgo regulatorio: **nada se implementa sin la investigación hecha**.
 |---|---|---|---|---|
 | T-30 | Listar qué del portal actual de NinjaSec es reutilizable y qué es específico | CODE | HECHA | — |
 | T-31 | Especificar la matriz de aislamiento: qué ve cada rol, qué devuelve 404 | DUET | HECHA | — |
-| T-32 | Extraer el portal como plantilla · [kit de despliegue](https://github.com/marksato13/ninjatech-forja/pull/4) | CODE | EN CURSO | T-30, T-31 |
+| T-32 | Extraer el portal como plantilla · [kit de despliegue](https://github.com/marksato13/ninjatech-forja/pull/4) | CODE | BLOQUEADA: falta un proyecto que lo pida | T-30, T-31 |
 
 ---
 
@@ -220,6 +218,8 @@ https://claude.ai/artifact/SupcHr28EkT2xMuLWT4nnv. Quedan 20 pendientes.
 | T-13, T-45 | 19 dic 2026 | MFA obligatoria también para usuarios cliente. |
 | T-12, T-13 | 19 dic 2026 | Acceso de soporte a la empresa del cliente: máximo 8 horas, renovable, aprobado por el administrador del cliente. |
 | T-30, T-31 | 19 dic 2026 | Dos roles de cliente: administrador y usuario. |
+| T-04 | 24 dic 2026 | Sistema de diseño de la Forja aprobado. |
+| T-14, T-25, T-32 | 24 dic 2026 | En pausa hasta que un proyecto de cliente las pida. |
 
 ---
 
