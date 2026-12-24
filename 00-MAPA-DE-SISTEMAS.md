@@ -62,17 +62,18 @@ contenido y los tokens, nunca un archivo de código.**
 
 | Plantilla | Tipo | Estado |
 |---|---|---|
-| `landing-corporativo` | A | Andamiaje listo. Falta la dirección visual. |
-| Núcleo de servicios | base de C, E, F | [Primera entrega en revisión](https://github.com/marksato13/ninjatech-forja/pull/1). |
-| Facturación electrónica | módulo de F | [Primer tramo en revisión](https://github.com/marksato13/ninjatech-forja/pull/3). |
-| Portal de cliente | C | [Kit de despliegue en revisión](https://github.com/marksato13/ninjatech-forja/pull/4). Falta demostrar el portal completo en un segundo proyecto. |
+| `landing-corporativo` | A | Lista para adaptar a un cliente ([PR 11](https://github.com/marksato13/ninjatech-forja/pull/11)). Falta el icono del sitio. |
+| Núcleo de servicios | base de C, E, F | En pausa hasta que un proyecto lo pida ([PR 1](https://github.com/marksato13/ninjatech-forja/pull/1) y [PR 6](https://github.com/marksato13/ninjatech-forja/pull/6)). |
+| Facturación electrónica | módulo de F | En pausa hasta que un proyecto la pida ([PR 3](https://github.com/marksato13/ninjatech-forja/pull/3)). |
+| Portal de cliente | C | Kit de despliegue en pausa ([PR 4](https://github.com/marksato13/ninjatech-forja/pull/4)). Falta demostrar el portal completo en un segundo proyecto. |
 
 ---
 
 ### Los siete repositorios base
 
-Uno por tipo de sistema. **Todos públicos.** Se clonan para arrancar un
-proyecto de cliente de ese tipo.
+Uno por tipo de sistema. **Todos públicos.** Sirven para consultar la
+estructura y las reglas de cada tipo. No tienen código: un proyecto nuevo parte de
+la Forja si existe su plantilla.
 
 Cada uno trae la estructura de carpetas con un `LEEME.md` dentro de cada una
 explicando qué va ahí, las reglas de oro del tipo, los extras que le son
@@ -95,11 +96,10 @@ propios, `docs/`, `tests/` y CI.
 | **Forja** | Los paquetes compartidos: tokens, componentes, esquemas. El taller. |
 | **Las siete bases** | La estructura y las reglas de cada tipo. Los moldes. |
 
-La integración con paquetes compartidos es el objetivo. El consumidor debe fijar una versión y probar sus cambios de marca y rutas. Al corte del 21 de diciembre de 2026 las siete bases eran estructuras documentadas y el árbol principal de Forja aún no contenía `paquetes/ui` ni `paquetes/tokens`. La tabla anterior describe arquitecturas de referencia, sujetas al [alcance de cada operación](02-ARQUITECTURAS/README.md).
+La integración con paquetes compartidos es el objetivo. El proyecto que copia una plantilla anota en su `PLAN.md` la versión de la Forja y prueba sus cambios de marca y rutas. Al 24 de diciembre de 2026 las siete bases son estructuras documentadas. La Forja ya contiene `paquetes/tokens`; `paquetes/ui` está previsto. La tabla anterior describe arquitecturas de referencia, sujetas al [alcance de cada operación](02-ARQUITECTURAS/README.md).
 
-**Las bases no tienen código todavía, y eso es deliberado.** Primero la
-estructura y las reglas, después la implementación. Escribir código antes de
-fijar la dirección visual produce código que hay que rehacer.
+**Las bases no tienen código en su rama principal.** El código reutilizable se
+escribe en la Forja, para no mantener dos versiones de lo mismo.
 
 ---
 
